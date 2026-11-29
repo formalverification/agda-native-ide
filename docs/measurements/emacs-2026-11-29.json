@@ -1,0 +1,1473 @@
+{
+  "date": "2026-11-29",
+  "issue": 110,
+  "machine": {
+    "cpu": "12th Gen Intel Core i9-12900H, 20 threads",
+    "memory": "62 GiB",
+    "os": "Linux 7.0.0-43-generic x86_64",
+    "nix": "2.36.0",
+    "emacs": "GNU Emacs 29.3",
+    "agda2ModeAtStart": "Doom's straight build of agda2-mode (the harness default), except the from28 runs"
+  },
+  "package": "emacs/agda-for-project.el at commit 0f20573 of this pull request (the control: main at 88b527a)",
+  "resolver": "~/.nix-profile/bin/agda-for-project (/nix/store/8c3nbn98…-agda-for-project), the one the user runs, with the user's cache and trust",
+  "harness": "the testing-agda-mode-in-batch-emacs skill's agda-mode-harness.el, with CONFIG=emacs/test/batch-probe.el and CONFIG_UNDER_TEST as each run's header says (run.sh); steps.el for the constraints and give runs (steps.sh); AGDA_DIR unset, as in the user's running Emacs (read from /proc on 2026-11-29); stdin /dev/null",
+  "projects": {
+    "fls": "~/git/IO/fls/master at 60b68036c, src/EssentialAgda.lagda.md; Agda 2.8.0 (package fls-agdaWithPackages); a detached worktree of the same commit at $SCRATCH/fls for the give run",
+    "agdaGroups": "~/git/ualib/agda-groups/main at 78afb9c, src/Groups.lagda.md; the released Agda 2.9.0 through its dev shell's wrapper (Agda-2.9.0-bin nn21fg3q…, data yzigqgsk…)",
+    "agdaLattices": "~/git/ualib/agda-lattices/main at 165e7d7, src/Lattices/Dual.lagda.md and src/Lattices/Nation/NoCycle.lagda.md; the earlier build of 2.9.0 (data 95cx28xr…, GHC 9.10.3) through its dev shell's wrapper",
+    "agdaAlgebras": "a detached worktree of ualib/agda-algebras at origin/master 66c324f8 in $SCRATCH/agda-algebras (removed after the runs), src/Setoid/Operations.lagda.md; the released Agda 2.9.0 (package default)"
+  },
+  "modes": {
+    "2.8.0": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+    "release": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+    "earlyBuild": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+    "doom": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/ (agda commit 0d52fa22, 2025-12-07, byte-compiled)"
+  },
+  "scope": "Issue 110's acceptance runs.  Every store path was present; each resolution was warm (0.10 to 0.30 s).  A load's seconds run from agda2-load to the verdict and include any restart, resolution and swap of agda2-mode; the first file of a session starts when it opens, so its load excludes those.  'highlighted' is the harness's check of the annotation-faces property; 'agdaMode' is the directory of the file that defined agda2-mode last, after the verdict.  Each timing is a single observation.  The loads below were read from the logs by a script not kept here.",
+  "control": {
+    "log": "emacs-2026-11-29/control.log",
+    "started": "2026-11-29T00:59:01-07:00",
+    "exit": 255,
+    "wall": 2.4,
+    "filterErrors": 1,
+    "warnings": [],
+    "loads": []
+  },
+  "matrix": {
+    "note": "Each order of the issue's table, with agda-groups and with agda-algebras on the release, and one session of all four projects.  Every load ended *All Done*, highlighted yes, under its own Agda's mode, with no filter error and no warning.",
+    "package": {
+      "aa-fls-aa": {
+        "log": "emacs-2026-11-29/pkg-aa-fls-aa.log",
+        "started": "2026-11-29T01:00:01-07:00",
+        "exit": 0,
+        "wall": 15.4,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.8,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.23,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 7.0,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.18,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.15,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "aa-lattices-aa": {
+        "log": "emacs-2026-11-29/pkg-aa-lattices-aa.log",
+        "started": "2026-11-29T01:00:37-07:00",
+        "exit": 0,
+        "wall": 10.4,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.8,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.25,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.0,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.1,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.14,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "aa-twice": {
+        "log": "emacs-2026-11-29/pkg-aa-twice.log",
+        "started": "2026-11-29T00:59:55-07:00",
+        "exit": 0,
+        "wall": 5.4,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.9,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.2,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "all-four": {
+        "log": "emacs-2026-11-29/pkg-all-four.log",
+        "started": "2026-11-29T01:00:48-07:00",
+        "exit": 0,
+        "wall": 27.3,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.18,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.15,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 1.9,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.15,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.7,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.26,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "fls-aa-fls": {
+        "log": "emacs-2026-11-29/pkg-fls-aa-fls.log",
+        "started": "2026-11-29T01:00:16-07:00",
+        "exit": 0,
+        "wall": 21.0,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.6,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.19,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.15,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.27,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "fls-groups-fls": {
+        "log": "emacs-2026-11-29/pkg-fls-groups-fls.log",
+        "started": "2026-11-29T00:59:26-07:00",
+        "exit": 0,
+        "wall": 20.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.6,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.24,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.12,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 7.2,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.27,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-fls-groups": {
+        "log": "emacs-2026-11-29/pkg-groups-fls-groups.log",
+        "started": "2026-11-29T00:59:12-07:00",
+        "exit": 0,
+        "wall": 13.6,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.13,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.9,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.3,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.2,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.13,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-lattices-groups": {
+        "log": "emacs-2026-11-29/pkg-groups-lattices-groups.log",
+        "started": "2026-11-29T00:59:47-07:00",
+        "exit": 0,
+        "wall": 8.7,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.11,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 1.9,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.18,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.15,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-twice": {
+        "log": "emacs-2026-11-29/pkg-groups-twice.log",
+        "started": "2026-11-29T00:59:08-07:00",
+        "exit": 0,
+        "wall": 4.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      }
+    },
+    "packageWithStopgap": {
+      "aa-fls-aa": {
+        "log": "emacs-2026-11-29/both-aa-fls-aa.log",
+        "started": "2026-11-29T01:02:08-07:00",
+        "exit": 0,
+        "wall": 15.4,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.8,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.24,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 7.0,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.23,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.18,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "aa-lattices-aa": {
+        "log": "emacs-2026-11-29/both-aa-lattices-aa.log",
+        "started": "2026-11-29T01:02:44-07:00",
+        "exit": 0,
+        "wall": 10.4,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.8,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.19,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.0,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.14,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "aa-twice": {
+        "log": "emacs-2026-11-29/both-aa-twice.log",
+        "started": "2026-11-29T01:02:02-07:00",
+        "exit": 0,
+        "wall": 5.6,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.9,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.33,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 0.2,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.33,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "all-four": {
+        "log": "emacs-2026-11-29/both-all-four.log",
+        "started": "2026-11-29T01:02:55-07:00",
+        "exit": 0,
+        "wall": 27.6,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.4,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.21,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.2,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 7.1,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.21,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "fls-aa-fls": {
+        "log": "emacs-2026-11-29/both-fls-aa-fls.log",
+        "started": "2026-11-29T01:02:24-07:00",
+        "exit": 0,
+        "wall": 20.8,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.4,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.22,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "(unset)",
+            "loadSeconds": 1.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.2,
+            "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.27,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "fls-groups-fls": {
+        "log": "emacs-2026-11-29/both-fls-groups-fls.log",
+        "started": "2026-11-29T01:01:33-07:00",
+        "exit": 0,
+        "wall": 20.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.31,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.12,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.21,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-fls-groups": {
+        "log": "emacs-2026-11-29/both-groups-fls-groups.log",
+        "started": "2026-11-29T01:01:20-07:00",
+        "exit": 0,
+        "wall": 13.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.1,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+            "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+            "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+            "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+            "loadSeconds": 6.8,
+            "decidedBy": "discovered",
+            "version": "2.8.0",
+            "resolveSeconds": 0.22,
+            "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.12,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-lattices-groups": {
+        "log": "emacs-2026-11-29/both-groups-lattices-groups.log",
+        "started": "2026-11-29T01:01:54-07:00",
+        "exit": 0,
+        "wall": 8.9,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.12,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.0,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.13,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.14,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      "groups-twice": {
+        "log": "emacs-2026-11-29/both-groups-twice.log",
+        "started": "2026-11-29T01:01:15-07:00",
+        "exit": 0,
+        "wall": 4.6,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.18,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+            "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+            "loadSeconds": 0.1,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.18,
+            "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      }
+    }
+  },
+  "fromTwoEightMode": {
+    "note": "AGDA_MODE_DIR at 2.8.0's own mode, as a configuration that loads the mode of an Agda 2.8.0 at startup would.  2.8.0's agda2.el declares no agda2-command, so the stopgap, which reloads every file but agda2, leaves the release's replies with no safe-function types: exit 255 at the first reply.  The package loads agda2 too.",
+    "stopgapAlone": {
+      "log": "emacs-2026-11-29/from28-stopgap.log",
+      "started": "2026-11-29T01:03:31-07:00",
+      "exit": 255,
+      "wall": 0.4,
+      "filterErrors": 1,
+      "warnings": [
+        "Error while evaluating %S: %S\" response err))))"
+      ],
+      "loads": []
+    },
+    "package": {
+      "log": "emacs-2026-11-29/from28-pkg.log",
+      "started": "2026-11-29T01:03:31-07:00",
+      "exit": 0,
+      "wall": 14.1,
+      "filterErrors": 0,
+      "warnings": [],
+      "loads": [
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.1,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.17,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+          "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+          "loadSeconds": 7.2,
+          "decidedBy": "discovered",
+          "version": "2.8.0",
+          "resolveSeconds": 0.25,
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.3,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.15,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        }
+      ]
+    },
+    "packageWithStopgap": {
+      "log": "emacs-2026-11-29/from28-both.log",
+      "started": "2026-11-29T01:03:53-07:00",
+      "exit": 0,
+      "wall": 13.8,
+      "filterErrors": 0,
+      "warnings": [],
+      "loads": [
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.1,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.11,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+          "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+          "loadSeconds": 7.1,
+          "decidedBy": "discovered",
+          "version": "2.8.0",
+          "resolveSeconds": 0.21,
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.3,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.1,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        }
+      ]
+    }
+  },
+  "constraints": {
+    "note": "C-c C-= (agda2-show-constraints, called interactively) after a load.  The control, main's package under Doom's mode, sends Cmd_constraints with a normalization argument, which Agda 2.8.0 cannot read; under 2.8.0's own mode the package's run answers *Constraints*.  The limit of docs/notes/emacs.md is dropped.",
+    "control": {
+      "log": "emacs-2026-11-29/constraints-control.log",
+      "started": "2026-11-29T01:05:12-07:00",
+      "exit": 0,
+      "wall": 15.0,
+      "filterErrors": 0,
+      "warnings": [],
+      "steps": [
+        {
+          "step": "load",
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+          "seconds": 6.5,
+          "info": [
+            "*Type-checking*",
+            "*All Done*"
+          ]
+        },
+        {
+          "step": "constraints",
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+          "seconds": 0.0,
+          "info": [
+            "cannot read: IOTCM \"~/git/IO/fls/master/src/EssentialAgda.lagda.md\" NonInteractive Indirect ( Cmd_constraints Simp"
+          ]
+        }
+      ]
+    },
+    "package": {
+      "log": "emacs-2026-11-29/constraints-pkg.log",
+      "started": "2026-11-29T01:05:35-07:00",
+      "exit": 0,
+      "wall": 24.7,
+      "filterErrors": 0,
+      "warnings": [],
+      "steps": [
+        {
+          "step": "load",
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 7.0,
+          "info": [
+            "*Type-checking*",
+            "*All Done*"
+          ]
+        },
+        {
+          "step": "constraints",
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 0.0,
+          "info": [
+            "*Constraints*"
+          ]
+        },
+        {
+          "step": "load",
+          "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+          "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "seconds": 1.1,
+          "info": [
+            "*Type-checking*",
+            "*All Done*"
+          ]
+        },
+        {
+          "step": "constraints",
+          "file": "$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md",
+          "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "seconds": 0.1,
+          "info": [
+            "*Constraints*"
+          ]
+        }
+      ]
+    }
+  },
+  "give": {
+    "note": "Scratch modules with one goal (src/Scratch.agda, f n = {! n !}) in the two scratch worktrees.  The agda-algebras buffer was set up by Doom's agda2-mode (the one loaded when it opened) and the fls buffer by the release's; each was then loaded, given and (fls) asked for constraints under its own Agda's mode.  Each give removed the goal and ended *All Done*.",
+    "package": {
+      "log": "emacs-2026-11-29/give-pkg.log",
+      "started": "2026-11-29T01:06:00-07:00",
+      "exit": 0,
+      "wall": 29.7,
+      "filterErrors": 0,
+      "warnings": [],
+      "steps": [
+        {
+          "step": "load",
+          "file": "$SCRATCH/agda-algebras/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "seconds": 0.1,
+          "info": [
+            "*Type-checking*",
+            "*Type-checking* Checking Scratch ($SCRATCH…",
+            "*All Goals* ?0 : Nat"
+          ]
+        },
+        {
+          "step": "load",
+          "file": "$SCRATCH/fls/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 0.5,
+          "info": [
+            "*Type-checking*",
+            "*Type-checking* Checking Scratch ($SCRATCH…",
+            "*All Goals* ?0 : Nat"
+          ]
+        },
+        {
+          "step": "load",
+          "file": "$SCRATCH/agda-algebras/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "seconds": 0.2,
+          "info": [
+            "*Type-checking*",
+            "*Type-checking* Checking Scratch ($SCRATCH…",
+            "*All Goals* ?0 : Nat"
+          ]
+        },
+        {
+          "step": "give",
+          "file": "$SCRATCH/agda-algebras/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "seconds": 0.0,
+          "goalGone": "yes",
+          "info": [
+            "*All Done*"
+          ]
+        },
+        {
+          "step": "load",
+          "file": "$SCRATCH/fls/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 0.3,
+          "info": [
+            "*Type-checking*",
+            "*Type-checking* Checking Scratch ($SCRATCH…",
+            "*All Goals* ?0 : Nat"
+          ]
+        },
+        {
+          "step": "give",
+          "file": "$SCRATCH/fls/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 0.0,
+          "goalGone": "yes",
+          "info": [
+            "*All Done*"
+          ]
+        },
+        {
+          "step": "constraints",
+          "file": "$SCRATCH/fls/src/Scratch.agda",
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "seconds": 0.0,
+          "info": [
+            "*Constraints*"
+          ]
+        }
+      ]
+    }
+  },
+  "compiledAgainstSource": {
+    "note": "agda-lattices' largest module, 71 KB, three loads per session, two sessions each: with agda-for-project-load-agda-mode nil (Doom's byte-compiled mode, the same protocol as the early build's) and on (the early build's own mode, loaded from source).  Warm loads 0.4 s compiled, 0.5 to 0.6 s from source.  The warm-up session type-checked the module once (80.2 s).",
+    "warmUp": {
+      "log": "emacs-2026-11-29/big-warmup.log",
+      "started": "2026-11-29T01:06:39-07:00",
+      "exit": 0,
+      "wall": 82.7,
+      "filterErrors": 0,
+      "warnings": [],
+      "loads": [
+        {
+          "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+          "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+          "loadSeconds": 80.2,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.18,
+          "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        }
+      ]
+    },
+    "optionOff": [
+      {
+        "log": "emacs-2026-11-29/big-option-off-1.log",
+        "started": "2026-11-29T01:08:02-07:00",
+        "exit": 0,
+        "wall": 9.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.2,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.4,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.4,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      {
+        "log": "emacs-2026-11-29/big-option-off-2.log",
+        "started": "2026-11-29T01:08:21-07:00",
+        "exit": 0,
+        "wall": 9.5,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.19,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.4,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.19,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "~/.config/emacs/.local/straight/build-29.3/agda2-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.4,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.19,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      }
+    ],
+    "optionOn": [
+      {
+        "log": "emacs-2026-11-29/big-option-on-1.log",
+        "started": "2026-11-29T01:08:11-07:00",
+        "exit": 0,
+        "wall": 9.9,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.5,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.6,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.16,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      },
+      {
+        "log": "emacs-2026-11-29/big-option-on-2.log",
+        "started": "2026-11-29T01:08:31-07:00",
+        "exit": 0,
+        "wall": 9.9,
+        "filterErrors": 0,
+        "warnings": [],
+        "loads": [
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 2.3,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.5,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          },
+          {
+            "file": "~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md",
+            "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+            "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+            "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+            "loadSeconds": 0.5,
+            "decidedBy": "discovered",
+            "version": "2.9.0",
+            "resolveSeconds": 0.17,
+            "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+            "highlighted": "yes",
+            "verdict": "*All Done*"
+          }
+        ]
+      }
+    ]
+  },
+  "swap": {
+    "log": "emacs-2026-11-29/swap-time.log",
+    "script": "emacs-2026-11-29/swap-time.el",
+    "note": "From Doom's mode, then the release's, 2.8.0's, the early build's and the release's again, three times: 0.033 to 0.036 s for the first swap, 0.013 to 0.022 s for each after."
+  },
+  "locate": {
+    "log": "emacs-2026-11-29/locate-time.log",
+    "note": "--emacs-mode locate under each answer's environment, ten calls each: 8 ms (fls package), 11 ms (agda-algebras package), 11 ms (agda-groups dev shell wrapper), 13 ms (agda-lattices dev shell wrapper).  Not cached."
+  },
+  "mutations": {
+    "log": "emacs-2026-11-29/mutations.log",
+    "note": "Twelve mutations of the new code, each an exact-once replacement in emacs/agda-for-project.el at 0f20573, under make emacs-test; each failed at least one test, and the file was restored by name after each."
+  },
+  "trap": {
+    "log": "emacs-2026-11-29/trap-agda-dir-set.log",
+    "note": "The first matrix ran with AGDA_DIR=~/.config/agda, copied from the 2026-11-08 harness line; that directory no longer exists, and the fls package's wrapper sets AGDA_DIR only when it is unset, so every fls load failed with \"Library 'standard-library' not found\" (highlighted NO).  The runs above have AGDA_DIR unset, as the user's Emacs does."
+  }
+}

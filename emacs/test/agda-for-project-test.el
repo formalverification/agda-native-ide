@@ -11,7 +11,8 @@
 ;; the load of each Agda's own agda2-mode (against a stub program and a
 ;; fixture mode directory), and the wait for Agda's first prompt.
 ;; The batch runs against the real agda2-mode, the real resolver and real
-;; projects are recorded in docs/measurements/emacs-2026-11-08.json.
+;; projects are recorded in docs/measurements/emacs-2026-11-08.json and,
+;; for each Agda's own agda2-mode, docs/measurements/emacs-2026-11-29.json.
 ;;
 ;;   emacs --batch -Q -l emacs/test/agda-for-project-test.el -f ert-run-tests-batch-and-exit
 

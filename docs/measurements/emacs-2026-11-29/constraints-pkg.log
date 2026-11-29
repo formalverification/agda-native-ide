@@ -1,0 +1,46 @@
+# run constraints-pkg, started 2026-11-29T01:05:35-07:00
+# script: steps.el
+# CONFIG_UNDER_TEST=<worktree>/emacs/test/batch-config.el
+# AGDA_MODE_DIR=(the default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# steps: load:~/git/IO/fls/master/src/EssentialAgda.lagda.md constraints:~/git/IO/fls/master/src/EssentialAgda.lagda.md load:$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md constraints:$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+
+
+load ~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+  agda2-mode /nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/
+  seconds 7.0
+constraints ~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Constraints* 
+  highlighted: yes
+  agda2-mode /nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/
+  seconds 0.0
+
+
+
+
+load $SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md
+  agda: ~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+  agda2-mode /nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/
+  seconds 1.1
+constraints $SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md
+  agda: ~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction
+  *Constraints* 
+  highlighted: yes
+  agda2-mode /nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/
+  seconds 0.1
+# exit 0, wall 24.7 s

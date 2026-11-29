@@ -1,0 +1,27 @@
+# run constraints-control, started 2026-11-29T01:05:12-07:00
+# script: steps.el
+# CONFIG_UNDER_TEST=$SCRATCH/main-pkg/test/batch-config.el
+# AGDA_MODE_DIR=(the default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# steps: load:~/git/IO/fls/master/src/EssentialAgda.lagda.md constraints:~/git/IO/fls/master/src/EssentialAgda.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+load ~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+  agda2-mode ~/.config/emacs/.local/straight/build-29.3/agda2-mode/
+  seconds 6.5
+constraints ~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  cannot read: IOTCM "~/git/IO/fls/master/src/EssentialAgda.lagda.md" NonInteractive Indirect ( Cmd_constraints Simp
+  highlighted: yes
+  agda2-mode ~/.config/emacs/.local/straight/build-29.3/agda2-mode/
+  seconds 0.0
+# exit 0, wall 15.0 s
