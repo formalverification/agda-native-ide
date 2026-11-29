@@ -5,7 +5,7 @@
 ;; Changed from upstream: begun as probe.el of the Emacs design of
 ;; 2026-11-07 (William's notes, ~/fls-plans/2026-11/emacs-agda/probe.el,
 ;; not in a repository); it now also reports AGDA_DIR, the time of each
-;; load, and how agda-for-project resolved it.
+;; load, how agda-for-project resolved it, and which agda2-mode served it.
 ;;
 ;; A CONFIG for the batch harness of the testing-agda-mode-in-batch-emacs
 ;; skill (agda-mode-harness.el), as follows:
@@ -18,7 +18,9 @@
 ;; exec'd it), the arguments it got, its AGDA_DIR, the seconds from the
 ;; call of `agda2-load' (including any restart and resolution) to the
 ;; verdict, and, when agda-for-project-mode started it, how the resolver
-;; decided and how long the resolution took.  Linux only (/proc).
+;; decided and how long the resolution took, and the directory of the
+;; agda2-mode whose definitions served the load (the file that defined
+;; `agda2-mode' last, from `load-history').  Linux only (/proc).
 
 (require 'seq)
 (require 'subr-x)
@@ -38,8 +40,14 @@
   (setq probe/t0 (float-time))
   (apply load args))
 
+(defun probe/mode-dir ()
+  "The directory of the agda2-mode loaded last, with links resolved."
+  (let ((file (symbol-file 'agda2-mode 'defun)))
+    (if file (file-truename (file-name-directory file)) "(unknown)")))
+
 (defun probe/report (verdict)
   "After the harness's verdict VERDICT: print what the process runs."
+  (message "  probe: agda2-mode %s" (probe/mode-dir))
   (let ((seconds (and probe/t0 (- (float-time) probe/t0))))
     (if (not (and (boundp 'agda2-process) (process-live-p agda2-process)))
         (message "  probe: no live Agda process (%.1f s)" (or seconds 0))

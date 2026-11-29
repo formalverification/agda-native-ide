@@ -6,8 +6,10 @@
 ;; beside this file) and stub agda2-mode functions, so that it runs with
 ;; nothing but Emacs and bash: what each resolver answer starts, when the
 ;; chooser is offered and what it says, that a failure starts nothing, the
-;; fallback, the project root, the restart on a change of root, and the
-;; agda2-mode variables bound dynamically by the byte-compiled package.
+;; fallback, the project root, the restart on a change of root, the
+;; agda2-mode variables bound dynamically by the byte-compiled package,
+;; the load of each Agda's own agda2-mode (against a stub program and a
+;; fixture mode directory), and the wait for Agda's first prompt.
 ;; The batch runs against the real agda2-mode, the real resolver and real
 ;; projects are recorded in docs/measurements/emacs-2026-11-08.json.
 ;;
@@ -27,8 +29,21 @@
 (defvar agda2-version "2.9.0")
 (defvar agda2-process nil)
 (defvar agda2-in-progress nil)
+(defvar agda2-output-prompt "Agda2> ")
+(defvar agda2-restart-timeout)         ; unbound, as before Agda 2.9.0's mode
 (defvar aft/starts nil "What each call of the stub `agda2-restart' saw, newest first.")
 (defvar aft/loads 0 "How many times the stub `agda2-load' ran.")
+(defvar aft/prompt 'during
+  "When the stub Agda prints its first prompt.
+`during' the restart, as agda2-mode's own restart waits for it from Agda
+2.9.0 on; `late', 0.3 s after a restart that has returned, as older ones
+leave it; or `never'.")
+
+(defun agda2-output-filter (_proc chunk)
+  "Stub: Agda's prompt ends whatever is in progress, as the real filter does.
+CHUNK is the output."
+  (when (string-match-p (regexp-quote agda2-output-prompt) chunk)
+    (setq agda2-in-progress nil)))
 
 (defun agda2-restart ()
   "Stub: record the settings agda2-mode would start Agda with."
@@ -37,23 +52,39 @@
               :agda-dir (getenv "AGDA_DIR")
               :directory default-directory)
         aft/starts)
-  (setq agda2-process (make-pipe-process :name "stub-agda" :noquery t)))
+  (if (eq aft/prompt 'during)
+      (progn
+        (setq agda2-process (make-pipe-process :name "stub-agda" :noquery t))
+        (agda2-output-filter agda2-process agda2-output-prompt))
+    (setq agda2-process
+          (make-process :name "stub-agda" :noquery t :connection-type 'pipe
+                        :command (list "sh" "-c" (if (eq aft/prompt 'late)
+                                                     "sleep 0.3; printf 'Agda2> '; exec sleep 30"
+                                                   "exec sleep 30"))
+                        :filter #'agda2-output-filter))))
 
 (defun agda2-term (&optional _nicely)
   "Stub: end the Agda process, as agda2-mode's does."
   (when (process-live-p agda2-process) (delete-process agda2-process)))
 
-(defun agda2-load ()
-  "Stub: count the load."
-  (setq aft/loads (1+ aft/loads)))
+(defvar aft/in-progress-at-load nil
+  "`agda2-in-progress' when the stub `agda2-load' last ran.")
 
-(defun agda2-mode ()
+(defun agda2-load ()
+  "Stub: count the load, and note whether Agda was still busy."
+  (setq aft/in-progress-at-load agda2-in-progress
+        aft/loads (1+ aft/loads)))
+
+(defun aft/agda2-mode ()
   "Stub: start Agda, as agda2-mode does when it opens a file and none runs.
 Then ask for highlighting as `agda2-highlight-reload' does: `agda2-go'
 marks Agda busy before its command starts Agda if none runs."
   (unless (process-live-p agda2-process) (agda2-restart))
   (setq agda2-in-progress 'not-so-busy)
   (unless (process-live-p agda2-process) (agda2-restart)))
+
+;; An alias, as the fixture mode's agda2-mode.el defines it too.
+(defalias 'agda2-mode #'aft/agda2-mode)
 
 ;;;; The package, byte-compiled, so the dynamic bindings are tested as shipped
 
@@ -128,8 +159,10 @@ project's root and the file in its src/ directory."
             (agda2-program-args nil)
             (agda2-process nil)
             (agda2-in-progress nil)
+            (agda-for-project--unlocated nil)
             (aft/starts nil)
             (aft/loads 0)
+            (aft/prompt 'during)
             (,file (expand-file-name (if ,lib "src/M.agda" "M.agda") root)))
        (when ,lib
          (make-directory (expand-file-name "src" root))
@@ -490,10 +523,12 @@ The root is computed from the truename, so the resolver must start there too."
   (should (advice-member-p #'agda-for-project--mode 'agda2-mode))
   (should (advice-member-p #'agda-for-project--restart 'agda2-restart))
   (should (advice-member-p #'agda-for-project--load 'agda2-load))
+  (should (advice-member-p #'agda-for-project--note-prompt 'agda2-output-filter))
   (agda-for-project-mode -1)
   (should-not (advice-member-p #'agda-for-project--mode 'agda2-mode))
   (should-not (advice-member-p #'agda-for-project--restart 'agda2-restart))
-  (should-not (advice-member-p #'agda-for-project--load 'agda2-load)))
+  (should-not (advice-member-p #'agda-for-project--load 'agda2-load))
+  (should-not (advice-member-p #'agda-for-project--note-prompt 'agda2-output-filter)))
 
 (ert-deftest aft/forget-and-choose-commands ()
   "The forget command calls --forget; choose remembers and restarts."
@@ -510,5 +545,187 @@ The root is computed from the truename, so the resolver must start there too."
       (agda-for-project-choose))
     (should (member (format "--choose path:/store/a/bin/agda %s" (file-truename file)) (aft/calls)))
     (should (equal (length aft/starts) 3))))
+
+;;;; Tests: each Agda's own agda2-mode
+
+(defvar aft/loaded nil "The fixture mode's files, in the order they were loaded.")
+
+(defun aft/fake-agda (locate)
+  "Write a fake Agda to the stub's directory; return its path.
+It answers --version with 2.9.0, records the AGDA_DIR it is run with, and
+answers --emacs-mode locate by running LOCATE, a shell command."
+  (let ((agda (expand-file-name "fake-agda" aft/stub-dir)))
+    (aft/write "fake-agda"
+               (concat "#!/bin/sh\n"
+                       "case \"$1\" in\n"
+                       "  --version) echo 'Agda version 2.9.0' ;;\n"
+                       "  --emacs-mode) echo \"${AGDA_DIR:-unset}\" >> \"$(dirname \"$0\")/locate-env\"; "
+                       locate " ;;\n"
+                       "esac\n"))
+    (set-file-modes agda #o755)
+    agda))
+
+(defun aft/fixture-mode (&optional broken)
+  "Write a fixture agda2-mode directory to the stub's directory; return it.
+Each file records that it was loaded; agda2-mode.el also defines
+`agda2-mode', as the real one does, so that `load-history' names it.
+BROKEN, a file name, makes that file signal an error instead."
+  (let ((dir (expand-file-name "mode/" aft/stub-dir)))
+    (make-directory dir t)
+    (dolist (name '("eri" "annotation" "agda2-queue" "agda-input" "agda2"
+                    "agda2-highlight" "agda2-abbrevs" "agda2-mode"))
+      (with-temp-file (expand-file-name (concat name ".el") dir)
+        (insert ";;; -*- lexical-binding: t; -*-\n"
+                (if (equal name broken)
+                    "(error \"fixture: broken\")\n"
+                  (format "(setq aft/loaded (append aft/loaded (list %S)))\n" name))
+                (if (equal name "agda2-mode")
+                    "(defalias 'agda2-mode #'aft/agda2-mode)\n"
+                  ""))))
+    (file-name-as-directory (file-truename dir))))
+
+(defmacro aft/with-mode-fixture (&rest body)
+  "Run BODY with `aft/loaded' empty, and undo what a fixture load records.
+The fixture's agda2-mode.el redefines `agda2-mode' to the same stub; the
+binding of `load-history' takes back its record, so that the test file
+is again the one that defined it."
+  `(let ((aft/loaded nil)
+         (load-history load-history))
+     ,@body))
+
+(ert-deftest aft/own-mode-is-loaded-once ()
+  "A start loads the program's own mode, in order; the same mode loads nothing."
+  (aft/with-project (file :lib t)
+    (aft/with-mode-fixture
+     (let* ((mode (aft/fixture-mode))
+            (agda (aft/fake-agda (format "echo %s" (expand-file-name "agda2.el" mode)))))
+       (aft/write "explain-nobuild.json"
+                  (aft/decided :program agda :env '(("AGDA_DIR" . "/repo/.agda"))))
+       (agda2-restart)
+       (should (equal aft/loaded '("eri" "annotation" "agda2-queue" "agda-input" "agda2"
+                                   "agda2-highlight" "agda2-abbrevs" "agda2-mode")))
+       (should (equal (plist-get agda-for-project--last :mode) mode))
+       (should (equal (agda-for-project--loaded-mode) mode))
+       ;; Asked under the start's environment, as a wrapper may need it.
+       (should (equal (aft/locate-env) '("/repo/.agda")))
+       (should (equal (length aft/starts) 1))
+       (agda2-restart)
+       (should (equal (length aft/loaded) 8))       ; the same mode: nothing loaded
+       (should (equal (length aft/starts) 2))))))
+
+(defun aft/locate-env ()
+  "The AGDA_DIR each --emacs-mode locate of the fake Agda saw."
+  (let ((f (expand-file-name "locate-env" aft/stub-dir)))
+    (and (file-exists-p f)
+         (split-string (with-temp-buffer (insert-file-contents f) (buffer-string)) "\n" t))))
+
+(ert-deftest aft/unlocated-mode-keeps-the-loaded-one ()
+  "A program that does not say where its mode is starts under the loaded one.
+The echo area says so once for that program."
+  (aft/with-project (file :lib t)
+    (aft/with-mode-fixture
+     (let ((agda (aft/fake-agda "echo 'unknown option --emacs-mode' >&2; exit 1"))
+           (loaded (agda-for-project--loaded-mode))
+           (messages nil))
+       (aft/write "explain-nobuild.json" (aft/decided :program agda))
+       (cl-letf (((symbol-function 'message)
+                  (lambda (fmt &rest args) (push (apply #'format fmt args) messages))))
+         (agda2-restart)
+         (agda2-restart))
+       (should (null aft/loaded))
+       (should (equal (length aft/starts) 2))
+       (should (equal (plist-get agda-for-project--last :mode) loaded))
+       (should (equal (cl-count-if (lambda (m) (string-match-p "does not say where its agda2-mode is" m))
+                                   messages)
+                      1))))))
+
+(ert-deftest aft/locate-printing-no-mode-keeps-the-loaded-one ()
+  "A locate that succeeds but names no agda2-mode loads nothing."
+  (aft/with-project (file :lib t)
+    (aft/with-mode-fixture
+     (let ((agda (aft/fake-agda (format "echo %s" (expand-file-name "nowhere/agda2.el" aft/stub-dir)))))
+       (aft/write "explain-nobuild.json" (aft/decided :program agda))
+       (agda2-restart)
+       (should (null aft/loaded))
+       (should (equal (length aft/starts) 1))))))
+
+(ert-deftest aft/broken-mode-starts-nothing ()
+  "A file of the mode that fails to load is reported, and nothing starts.
+While a file opens, the error is shown and nothing is left busy."
+  (aft/with-project (file :lib t)
+    (aft/with-mode-fixture
+     (let* ((mode (aft/fixture-mode "agda2-highlight"))
+            (agda (aft/fake-agda (format "echo %s" (expand-file-name "agda2.el" mode)))))
+       (aft/write "explain-nobuild.json" (aft/decided :program agda))
+       (let ((err (should-error (agda2-restart) :type 'user-error)))
+         (should (string-match-p "agda2-highlight.*failed: fixture: broken" (cadr err))))
+       (should (null aft/starts))
+       (should (null agda-for-project--process-root))
+       (let (messages)
+         (cl-letf (((symbol-function 'message)
+                    (lambda (fmt &rest args) (push (apply #'format fmt args) messages))))
+           (agda2-mode))
+         (should (null aft/starts))
+         (should (null agda2-in-progress))
+         (should (cl-some (lambda (m) (string-match-p "fixture: broken" m)) messages)))))))
+
+(ert-deftest aft/option-off-asks-and-loads-nothing ()
+  "With `agda-for-project-load-agda-mode' nil, no locate runs and nothing loads."
+  (aft/with-project (file :lib t)
+    (aft/with-mode-fixture
+     (let* ((mode (aft/fixture-mode))
+            (agda (aft/fake-agda (format "echo %s" (expand-file-name "agda2.el" mode))))
+            (agda-for-project-load-agda-mode nil))
+       (aft/write "explain-nobuild.json" (aft/decided :program agda))
+       (agda2-restart)
+       (should (null aft/loaded))
+       (should (null (aft/locate-env)))
+       (should (equal (length aft/starts) 1))))))
+
+;;;; Tests: Agda's first prompt
+
+(ert-deftest aft/start-waits-for-a-late-prompt ()
+  "A restart that returns before Agda's first prompt is followed by a wait.
+The load after it is sent once the prompt has been read."
+  (aft/with-project (file :lib t)
+    (aft/write "explain-nobuild.json" (aft/decided))
+    (let ((aft/prompt 'late) (t0 (float-time)) (aft/in-progress-at-load 'unset))
+      (agda2-load)
+      (should (>= (- (float-time) t0) 0.25))
+      (should (equal aft/loads 1))
+      (should (null aft/in-progress-at-load))
+      (should (process-get agda2-process 'agda-for-project-prompted))
+      (should (equal agda-for-project--process-root (agda-for-project-root file))))))
+
+(ert-deftest aft/prompt-read-by-the-restart-needs-no-wait ()
+  "A restart that read the prompt itself (Agda 2.9.0's) is not waited on again."
+  (aft/with-project (file :lib t)
+    (aft/write "explain-nobuild.json" (aft/decided))
+    (let ((t0 (float-time)))
+      (agda2-restart)
+      (should (< (- (float-time) t0) 0.25))
+      (should (null agda2-in-progress)))))
+
+(ert-deftest aft/no-prompt-times-out-and-clears-busy ()
+  "An Agda that prints no prompt fails the start, and leaves nothing busy."
+  (aft/with-project (file :lib t)
+    (aft/write "explain-nobuild.json" (aft/decided))
+    (let ((aft/prompt 'never) (agda2-restart-timeout 0.3))
+      (let ((err (should-error (agda2-restart))))
+        (should (string-match-p "no prompt in 0.3 s" (cadr err))))
+      (should (null agda2-in-progress))
+      (should (null agda-for-project--process-root))
+      ;; While a file opens, the same failure is shown, not signaled.
+      (delete-process agda2-process)
+      (let (messages)
+        (cl-letf (((symbol-function 'message)
+                   (lambda (fmt &rest args) (push (apply #'format fmt args) messages))))
+          (agda2-restart-while-opening))
+        (should (cl-some (lambda (m) (string-match-p "no prompt" m)) messages))))))
+
+(defun agda2-restart-while-opening ()
+  "Restart as agda2-mode does when it opens a file."
+  (let ((agda-for-project--opening t))
+    (agda2-restart)))
 
 ;;; agda-for-project-test.el ends here

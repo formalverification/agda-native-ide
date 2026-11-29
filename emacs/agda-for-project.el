@@ -34,6 +34,32 @@
 ;;    root differs from the one the running process was started for, or
 ;;    when no process runs.
 ;;
+;; A version check is all that `agda2-version' passes: the elisp that sends
+;; commands and reads the replies is whichever agda2-mode is loaded, and
+;; Agda's protocol changes under one version number (the released Agda
+;; 2.9.0 names a buffer in its highlighting replies, and an earlier build
+;; that also reports 2.9.0 does not).  So each start also does the
+;; following:
+;;
+;;  + When `agda-for-project-load-agda-mode' is on (the default), it asks
+;;    the program where its own agda2-mode is, with `PROGRAM --emacs-mode
+;;    locate' under the same environment, and when that is not the
+;;    agda2-mode loaded now (the directory of the file that last defined
+;;    `agda2-mode'), it loads, from that directory, eri, annotation,
+;;    agda2-queue, agda-input, agda2, agda2-highlight, agda2-abbrevs and
+;;    agda2-mode, in that order, before Agda starts.  `load' redefines every
+;;    function and keeps every variable that has a value: the keymap, your
+;;    settings, the input method's translations.  A start with the same
+;;    agda2-mode loads nothing.  When the program does not say where its
+;;    mode is (an Agda older than `--emacs-mode', a wrapper that refuses the
+;;    flag), the loaded mode serves it, and the echo area says so once.
+;;  + After the start, it waits for Agda's first prompt, as agda2-mode's
+;;    own restart does from Agda 2.9.0 on and older ones do not: a load
+;;    sent before that prompt is read is taken as finished when it
+;;    arrives, and its highlighting is dropped.  The restart that runs just
+;;    after a swap is the one loaded before it, so the wait is the
+;;    package's own.
+;;
 ;; The package knows no project by name.  When the resolver decides nothing
 ;; for a project with a flake (several environments, a dev shell that is not
 ;; trusted, no Agda at all), it offers the resolver's candidates through
@@ -65,6 +91,8 @@
 (defvar agda2-version)
 (defvar agda2-process)
 (defvar agda2-in-progress)
+(defvar agda2-output-prompt)
+(defvar agda2-restart-timeout)
 (declare-function agda2-restart "agda2-mode" ())
 (declare-function agda2-load "agda2-mode" ())
 (declare-function agda2-term "agda2-mode" (&optional nicely))
@@ -93,6 +121,15 @@ library, as for a project whose flake decides nothing."
                  (const :tag "Ask, and remember" ask)
                  (string :tag "Program")))
 
+(defcustom agda-for-project-load-agda-mode t
+  "Whether each Agda started is read by its own agda2-mode.
+Non-nil: before a start, load the elisp of the agda2-mode that the
+program names with --emacs-mode locate, unless that agda2-mode is the
+one loaded now (see the Commentary for the files and their order).
+nil: every Agda is read by the agda2-mode you loaded, which may refuse
+the replies of an Agda whose protocol differs from its own."
+  :type 'boolean)
+
 ;;;; State
 
 (defvar agda-for-project--process-root nil
@@ -109,9 +146,13 @@ what is missing, and the next `agda2-load' asks or fails in its place.")
 
 (defvar agda-for-project--last nil
   "A plist describing the last start.
-Its keys are :file :root :flake :program :args :env :version :how, and
-:seconds,
-how long the resolution took.")
+Its keys are :file :root :flake :program :args :env :version :how,
+:seconds, how long the resolution took, and :mode, the directory of the
+agda2-mode that reads the started Agda's replies.")
+
+(defvar agda-for-project--unlocated nil
+  "The programs that did not say where their agda2-mode is.
+The echo area says so once for each.")
 
 ;;;; The project root
 
@@ -347,6 +388,98 @@ cost a resolution on every load.  A deleted file's time is nil."
                           (file-attributes (expand-file-name name flake))))
                        '("flake.nix" "flake.lock"))))))
 
+;;;; Each Agda's own agda2-mode
+
+(defconst agda-for-project--mode-files
+  '("eri" "annotation" "agda2-queue" "agda-input" "agda2"
+    "agda2-highlight" "agda2-abbrevs" "agda2-mode")
+  "The files of an agda2-mode, in the order they are loaded.
+Each is loaded after every file it requires.  agda2 is among them
+because it declares `agda2-command', which records the argument types
+of each reply that agda2-mode from Agda 2.9.0 on checks; Agda 2.8.0's
+agda2.el declares nothing, so a later mode loaded over it without its
+own agda2 would accept no reply at all.")
+
+(defun agda-for-project-mode-directory (program)
+  "Return the directory of PROGRAM's own agda2-mode, or nil.
+That is the directory of the file `PROGRAM --emacs-mode locate' prints,
+run in the current `process-environment', when it holds agda2-mode.el.
+nil when the program fails, prints no such file, or cannot be run."
+  (with-temp-buffer
+    (when (eql 0 (ignore-errors
+                   (call-process program nil (list t nil) nil "--emacs-mode" "locate")))
+      (let* ((line (car (last (split-string (buffer-string) "\n" t "[ \t\r]+"))))
+             (dir (and line (file-name-absolute-p line) (file-name-directory line))))
+        (and dir (file-readable-p (expand-file-name "agda2-mode.el" dir))
+             (file-name-as-directory (file-truename dir)))))))
+
+(defun agda-for-project--loaded-mode ()
+  "The directory of the agda2-mode loaded now, with links resolved, or nil.
+That is the directory of the file that last defined `agda2-mode'."
+  (let ((file (symbol-file 'agda2-mode 'defun)))
+    (and file (file-name-as-directory (file-truename (file-name-directory file))))))
+
+(defun agda-for-project--use-mode (program)
+  "Make PROGRAM's own agda2-mode the one loaded; return its directory.
+Loads nothing when it is loaded already.  When PROGRAM does not say
+where its mode is, keeps the loaded one, says so once in the echo area,
+and returns the loaded one's directory.  Signals a `user-error' when a
+file of the mode fails to load."
+  (let ((dir (agda-for-project-mode-directory program))
+        (loaded (agda-for-project--loaded-mode)))
+    (cond
+     ((null dir)
+      (unless (member program agda-for-project--unlocated)
+        (push program agda-for-project--unlocated)
+        (message "agda-for-project: %s does not say where its agda2-mode is (--emacs-mode locate); the agda2-mode loaded now%s reads its replies"
+                 program (if loaded (format " (%s)" (abbreviate-file-name loaded)) "")))
+      loaded)
+     ((equal dir loaded) dir)
+     (t
+      (dolist (name agda-for-project--mode-files)
+        (let ((file (locate-file name (list dir) (get-load-suffixes))))
+          (when file
+            (condition-case err
+                (load file nil t t)
+              (error
+               (user-error "agda-for-project: loading %s, of the agda2-mode of %s, failed: %s; no Agda was started"
+                           file program (error-message-string err)))))))
+      dir))))
+
+;;;; Agda's first prompt
+
+(defun agda-for-project--note-prompt (proc chunk)
+  "Before `agda2-output-filter': note that PROC has printed its prompt.
+CHUNK is the output.  The first prompt arrives as a chunk of its own,
+which the filter does not echo to the *agda2* buffer, so a search there
+would not find it."
+  (when (and (boundp 'agda2-output-prompt) (stringp chunk)
+             (string-match-p (regexp-quote agda2-output-prompt) chunk))
+    (process-put proc 'agda-for-project-prompted t)))
+
+(defun agda-for-project--await-prompt ()
+  "Wait for the first prompt of the Agda just started, unless it is read.
+Marks Agda busy, as agda2-mode's own restart does from Agda 2.9.0 on,
+until the output filter reads the prompt and clears the mark.  Waits up
+to `agda2-restart-timeout' seconds for each piece of output (5 when that
+is unbound, nil for no limit).  On a timeout, or when Agda exits first,
+the mark is cleared before the error is signaled (while a file opens,
+shown instead): a stale mark would refuse every other buffer's commands."
+  (when (and (boundp 'agda2-process) (process-live-p agda2-process)
+             (not (process-get agda2-process 'agda-for-project-prompted)))
+    (let ((timeout (if (boundp 'agda2-restart-timeout) agda2-restart-timeout 5)))
+      (setq agda2-in-progress 'busy)
+      (while (and agda2-in-progress
+                  (accept-process-output agda2-process timeout nil t)))
+      (when agda2-in-progress
+        (setq agda2-in-progress nil)
+        (let ((why (if (process-live-p agda2-process)
+                       (format "Agda printed no prompt in %s s" timeout)
+                     "Agda exited before its first prompt")))
+          (if agda-for-project--opening
+              (message "agda-for-project: %s" why)
+            (error "agda-for-project: %s" why)))))))
+
 ;;;; The advice
 
 (defun agda-for-project--restart (restart &rest args)
@@ -357,7 +490,7 @@ run of the arguments and the process itself all run the same program the
 same way; agda2-mode is told the version that program reports."
   (let ((file (buffer-file-name)))
     (if (not file)
-        (apply restart args)
+        (prog1 (apply restart args) (agda-for-project--await-prompt))
       (setq agda-for-project--process-root nil
             agda-for-project--process-inputs nil)
       ;; agda2-restart's own first step, taken before the resolver runs:
@@ -366,17 +499,7 @@ same way; agda2-mode is told the version that program reports."
       (condition-case nil (agda2-term) (error nil))
       (let* ((t0 (float-time))
              (start (condition-case err (agda-for-project--resolve file)
-                      (user-error
-                       (unless agda-for-project--opening
-                         (signal (car err) (cdr err)))
-                       (message "%s" (error-message-string err))
-                       ;; agda2-mode asks for highlighting through
-                       ;; `agda2-go', which marks Agda busy before it
-                       ;; starts one; with no start, nothing is in
-                       ;; progress, and a stale mark would refuse the
-                       ;; commands of every other buffer.
-                       (setq agda2-in-progress nil)
-                       nil)))
+                      (user-error (agda-for-project--decline err))))
              (seconds (- (float-time) t0)))
         (when start
           (let* ((process-environment (append (plist-get start :env) process-environment))
@@ -384,12 +507,33 @@ same way; agda2-mode is told the version that program reports."
                  (agda2-program-args (plist-get start :args))
                  (agda2-version (or (agda-for-project--version (plist-get start :version))
                                     (agda-for-project-program-version agda2-program-name)
-                                    agda2-version)))
-            (setq agda-for-project--last (append start (list :seconds seconds)))
-            (prog1 (apply restart args)
-              (setq agda-for-project--process-root (plist-get start :root)
-                    agda-for-project--process-inputs
-                    (agda-for-project--inputs (plist-get start :root))))))))))
+                                    agda2-version))
+                 (mode (if agda-for-project-load-agda-mode
+                           (condition-case err (agda-for-project--use-mode agda2-program-name)
+                             (user-error (agda-for-project--decline err) 'declined))
+                         (agda-for-project--loaded-mode))))
+            (unless (eq mode 'declined)
+              (setq agda-for-project--last (append start (list :seconds seconds :mode mode)))
+              ;; The restart is the one loaded before any swap above, so
+              ;; it may return before Agda's first prompt is read.
+              (prog1 (apply restart args)
+                (agda-for-project--await-prompt)
+                (setq agda-for-project--process-root (plist-get start :root)
+                      agda-for-project--process-inputs
+                      (agda-for-project--inputs (plist-get start :root)))))))))))
+
+(defun agda-for-project--decline (err)
+  "Refuse a start with ERR, a `user-error'; return nil.
+While a file opens, show the error instead of signaling it, and clear
+`agda2-in-progress': agda2-mode asks for highlighting through
+`agda2-go', which marks Agda busy before it starts one; with no start,
+nothing is in progress, and a stale mark would refuse the commands of
+every other buffer."
+  (unless agda-for-project--opening
+    (signal (car err) (cdr err)))
+  (message "%s" (error-message-string err))
+  (setq agda2-in-progress nil)
+  nil)
 
 (defun agda-for-project--mode (mode &rest args)
   "Around `agda2-mode': note that a buffer is being set up.
@@ -420,20 +564,23 @@ came."
 ;;;###autoload
 (define-minor-mode agda-for-project-mode
   "Start each Agda buffer's own project's Agda, as agda-for-project decides.
-Adds advice around `agda2-mode', `agda2-restart' and `agda2-load' when
-enabled, and removes it when disabled.  A running Agda keeps the program
-it was started with; the next `agda2-load' from a buffer of another
-project, or after its project's flake changes, restarts it."
+Adds advice around `agda2-mode', `agda2-restart' and `agda2-load', and
+before `agda2-output-filter', when enabled, and removes it when
+disabled.  A running Agda keeps the program it was started with; the
+next `agda2-load' from a buffer of another project, or after its
+project's flake changes, restarts it."
   :global t
   :group 'agda-for-project
   (if agda-for-project-mode
       (progn
         (advice-add 'agda2-mode :around #'agda-for-project--mode)
         (advice-add 'agda2-restart :around #'agda-for-project--restart)
-        (advice-add 'agda2-load :around #'agda-for-project--load))
+        (advice-add 'agda2-load :around #'agda-for-project--load)
+        (advice-add 'agda2-output-filter :before #'agda-for-project--note-prompt))
     (advice-remove 'agda2-mode #'agda-for-project--mode)
     (advice-remove 'agda2-restart #'agda-for-project--restart)
     (advice-remove 'agda2-load #'agda-for-project--load)
+    (advice-remove 'agda2-output-filter #'agda-for-project--note-prompt)
     (setq agda-for-project--process-root nil
           agda-for-project--process-inputs nil)))
 
@@ -471,7 +618,10 @@ Only looks, unless BUILD (a prefix argument) asks to build first."
                        (plist-get agda-for-project--last :program)
                        (string-join (plist-get agda-for-project--last :args) " ")
                        (plist-get agda-for-project--last :how)
-                       (plist-get agda-for-project--last :seconds)))))))
+                       (plist-get agda-for-project--last :seconds)))
+        (princ (format "  and read by the agda2-mode in %s\n"
+                       (let ((mode (plist-get agda-for-project--last :mode)))
+                         (if mode (abbreviate-file-name mode) "(unknown)"))))))))
 
 ;;;###autoload
 (defun agda-for-project-choose ()
