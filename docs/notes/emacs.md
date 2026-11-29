@@ -154,10 +154,13 @@ So each start does two more things, as follows:
 
 When the program does not say where its mode is (an Agda older than
 `--emacs-mode`, a wrapper that refuses the flag, an Agda installed without
-its data files), the loaded mode serves it, and the echo area says so
-once for that program; the start is not refused, since that Agda worked
+its data files), or names a directory without one of the eight files,
+nothing is loaded: the loaded mode serves it, and the echo area says so
+once for that program.  The start is not refused, since that Agda worked
 under the package before this change.  When a file of the mode fails to
-load, the start is refused with the file and the error.
+load, the start is refused with the file and the error, and the next
+start loads its mode's files again even if that mode looks loaded, since
+the files loaded before the failure are mixed with the old mode's.
 
 **What a reload keeps.**  `load` redefines every function and every
 reply's declared types, and keeps every variable that already has a

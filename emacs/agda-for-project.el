@@ -52,7 +52,8 @@
 ;;    settings, the input method's translations.  A start with the same
 ;;    agda2-mode loads nothing.  When the program does not say where its
 ;;    mode is (an Agda older than `--emacs-mode', a wrapper that refuses the
-;;    flag), the loaded mode serves it, and the echo area says so once.
+;;    flag), or names a directory without one of those files, nothing is
+;;    loaded, the loaded mode serves it, and the echo area says so once.
 ;;  + After the start, it waits for Agda's first prompt, as agda2-mode's
 ;;    own restart does from Agda 2.9.0 on and older ones do not: a load
 ;;    sent before that prompt is read is taken as finished when it

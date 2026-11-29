@@ -1469,5 +1469,84 @@
   "trap": {
     "log": "emacs-2026-11-29/trap-agda-dir-set.log",
     "note": "The first matrix ran with AGDA_DIR=~/.config/agda, copied from the 2026-11-08 harness line; that directory no longer exists, and the fls package's wrapper sets AGDA_DIR only when it is unset, so every fls load failed with \"Library 'standard-library' not found\" (highlighted NO).  The runs above have AGDA_DIR unset, as the user's Emacs does."
+  },
+  "afterReview": {
+    "commit": "2e1801d",
+    "note": "After Copilot's review round 1 (a mode is loaded whole or not at all; a failed swap makes the next start reload; a prompt split across chunks is found): fls, agda-groups, agda-lattices, agda-groups, fls, each *All Done*, highlighted, under its own Agda's mode, no filter error.",
+    "run": {
+      "log": "emacs-2026-11-29/pkg-after-review.log",
+      "started": "2026-11-29T01:29:57-07:00",
+      "exit": 0,
+      "wall": 27.4,
+      "filterErrors": 0,
+      "warnings": [],
+      "loads": [
+        {
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+          "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+          "loadSeconds": 7.0,
+          "decidedBy": "discovered",
+          "version": "2.8.0",
+          "resolveSeconds": 0.17,
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.2,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.1,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md",
+          "agdaMode": "/nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-lattices/main/.agda",
+          "loadSeconds": 2.0,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.1,
+          "program": "~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/ualib/agda-groups/main/src/Groups.lagda.md",
+          "agdaMode": "/nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/",
+          "realAgda": "/nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda",
+          "AGDA_DIR": "~/git/ualib/agda-groups/main/.agda",
+          "loadSeconds": 0.2,
+          "decidedBy": "discovered",
+          "version": "2.9.0",
+          "resolveSeconds": 0.1,
+          "program": "~/git/ualib/agda-groups/main/.agda/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        },
+        {
+          "file": "~/git/IO/fls/master/src/EssentialAgda.lagda.md",
+          "agdaMode": "/nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/",
+          "realAgda": "/nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda",
+          "AGDA_DIR": "/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir",
+          "loadSeconds": 7.3,
+          "decidedBy": "discovered",
+          "version": "2.8.0",
+          "resolveSeconds": 0.17,
+          "program": "~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction",
+          "highlighted": "yes",
+          "verdict": "*All Done*"
+        }
+      ]
+    }
   }
 }
