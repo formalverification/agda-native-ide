@@ -154,6 +154,12 @@ agda2-mode that reads the started Agda's replies.")
   "The programs that did not say where their agda2-mode is.
 The echo area says so once for each.")
 
+(defvar agda-for-project--mode-incomplete nil
+  "Non-nil after a swap of agda2-mode failed partway.
+Some files of the new mode are then loaded over the old one, while
+`agda2-mode' itself is still the old one's, so the next start loads its
+mode's files whatever looks loaded.")
+
 ;;;; The project root
 
 ;; The rule is the resolver's own, in the header of
@@ -419,32 +425,48 @@ That is the directory of the file that last defined `agda2-mode'."
   (let ((file (symbol-file 'agda2-mode 'defun)))
     (and file (file-name-as-directory (file-truename (file-name-directory file))))))
 
+(defun agda-for-project--keep-mode (program loaded why)
+  "Say once for PROGRAM that the LOADED mode reads it, because of WHY.
+Returns LOADED."
+  (unless (member program agda-for-project--unlocated)
+    (push program agda-for-project--unlocated)
+    (message "agda-for-project: %s %s; the agda2-mode loaded now%s reads its replies"
+             program why (if loaded (format " (%s)" (abbreviate-file-name loaded)) "")))
+  loaded)
+
 (defun agda-for-project--use-mode (program)
   "Make PROGRAM's own agda2-mode the one loaded; return its directory.
 Loads nothing when it is loaded already.  When PROGRAM does not say
-where its mode is, keeps the loaded one, says so once in the echo area,
-and returns the loaded one's directory.  Signals a `user-error' when a
-file of the mode fails to load."
+where its mode is, or names a directory that lacks one of its files,
+loads nothing, keeps the loaded one, says so once in the echo area, and
+returns the loaded one's directory: a mode is loaded whole or not at
+all.  Signals a `user-error' when a file of the mode fails to load, and
+then makes the next start load its mode's files again, since the files
+loaded before the failure are mixed with the old mode's."
   (let ((dir (agda-for-project-mode-directory program))
         (loaded (agda-for-project--loaded-mode)))
     (cond
      ((null dir)
-      (unless (member program agda-for-project--unlocated)
-        (push program agda-for-project--unlocated)
-        (message "agda-for-project: %s does not say where its agda2-mode is (--emacs-mode locate); the agda2-mode loaded now%s reads its replies"
-                 program (if loaded (format " (%s)" (abbreviate-file-name loaded)) "")))
-      loaded)
-     ((equal dir loaded) dir)
+      (agda-for-project--keep-mode
+       program loaded "does not say where its agda2-mode is (--emacs-mode locate)"))
+     ((and (equal dir loaded) (not agda-for-project--mode-incomplete)) dir)
      (t
-      (dolist (name agda-for-project--mode-files)
-        (let ((file (locate-file name (list dir) (get-load-suffixes))))
-          (when file
+      (let* ((files (mapcar (lambda (name) (cons name (locate-file name (list dir) (get-load-suffixes))))
+                            agda-for-project--mode-files))
+             (missing (delq nil (mapcar (lambda (f) (and (null (cdr f)) (car f))) files))))
+        (if missing
+            (agda-for-project--keep-mode
+             program loaded (format "names an agda2-mode in %s without %s"
+                                    (abbreviate-file-name dir) (string-join missing ", ")))
+          (dolist (f files)
             (condition-case err
-                (load file nil t t)
+                (load (cdr f) nil t t)
               (error
+               (setq agda-for-project--mode-incomplete t)
                (user-error "agda-for-project: loading %s, of the agda2-mode of %s, failed: %s; no Agda was started"
-                           file program (error-message-string err)))))))
-      dir))))
+                           (cdr f) program (error-message-string err)))))
+          (setq agda-for-project--mode-incomplete nil)
+          dir))))))
 
 ;;;; Agda's first prompt
 
@@ -452,10 +474,17 @@ file of the mode fails to load."
   "Before `agda2-output-filter': note that PROC has printed its prompt.
 CHUNK is the output.  The first prompt arrives as a chunk of its own,
 which the filter does not echo to the *agda2* buffer, so a search there
-would not find it."
+would not find it.  A prompt split across chunks is found too: the end
+of each chunk, one character shorter than the prompt, is kept and read
+with the next.  Once the prompt is seen, later chunks are not read."
   (when (and (boundp 'agda2-output-prompt) (stringp chunk)
-             (string-match-p (regexp-quote agda2-output-prompt) chunk))
-    (process-put proc 'agda-for-project-prompted t)))
+             (not (process-get proc 'agda-for-project-prompted)))
+    (let* ((prompt agda2-output-prompt)
+           (text (concat (or (process-get proc 'agda-for-project-tail) "") chunk)))
+      (if (string-match-p (regexp-quote prompt) text)
+          (process-put proc 'agda-for-project-prompted t)
+        (process-put proc 'agda-for-project-tail
+                     (substring text (max 0 (- (length text) (1- (length prompt))))))))))
 
 (defun agda-for-project--await-prompt ()
   "Wait for the first prompt of the Agda just started, unless it is read.
