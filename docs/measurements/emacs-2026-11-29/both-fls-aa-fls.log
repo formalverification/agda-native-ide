@@ -1,0 +1,64 @@
+# run both-fls-aa-fls, started 2026-11-29T01:02:24-07:00
+# CONFIG=<worktree>/emacs/test/batch-probe.el
+# CONFIG_UNDER_TEST=$SCRATCH/with-stopgap.el
+# AGDA_MODE_DIR=(the harness default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# files: ~/git/IO/fls/master/src/EssentialAgda.lagda.md $SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md ~/git/IO/fls/master/src/EssentialAgda.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+agda2-mode: loaded the elisp of ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda
+
+
+
+
+  probe: agda2-mode /nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/
+  probe: real agda /nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda
+  probe: args --with-compiler=/nix/store/y5hvpw6znhl7v3lb81ahadl6p8n8kyfh-ghc-9.10.3-with-packages/bin/ghc --interaction
+  probe: AGDA_DIR=/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir
+  probe: load 6.4 s
+  probe: resolved by discovered, version 2.8.0, in 0.22 s
+~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+
+
+
+
+
+
+agda2-mode: loaded the elisp of ~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda
+  probe: agda2-mode /nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/mrvzrqzq289jw6fnx20q9f8k3r76s3vn-libraries --interaction
+  probe: AGDA_DIR=(unset)
+  probe: load 1.1 s
+  probe: resolved by discovered, version 2.9.0, in 0.20 s
+$SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md
+  agda: ~/.cache/agda-for-project/package/default/61b0c08829614125929d4ac94b93ccdb/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+
+
+
+
+agda2-mode: loaded the elisp of ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda
+  probe: agda2-mode /nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/
+  probe: real agda /nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda
+  probe: args --with-compiler=/nix/store/y5hvpw6znhl7v3lb81ahadl6p8n8kyfh-ghc-9.10.3-with-packages/bin/ghc --interaction
+  probe: AGDA_DIR=/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir
+  probe: load 6.8 s
+  probe: resolved by discovered, version 2.8.0, in 0.27 s
+~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+# exit 0, wall 20.8 s

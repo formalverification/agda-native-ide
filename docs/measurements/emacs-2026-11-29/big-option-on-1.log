@@ -1,0 +1,49 @@
+# run big-option-on-1, started 2026-11-29T01:08:11-07:00
+# CONFIG=<worktree>/emacs/test/batch-probe.el
+# CONFIG_UNDER_TEST=<worktree>/emacs/test/batch-config.el
+# AGDA_MODE_DIR=(the harness default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# files: ~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md ~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md ~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+
+
+  probe: agda2-mode /nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/v81rfymb8ia9nsap20y16w208dgmhb11-libraries --no-default-libraries --library-file ~/git/ualib/agda-lattices/main/.agda/libraries --library standard-library --library agda-algebras --library agda-lattices --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-lattices/main/.agda
+  probe: load 2.3 s
+  probe: resolved by discovered, version 2.9.0, in 0.16 s
+~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+  agda: ~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+  probe: agda2-mode /nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/v81rfymb8ia9nsap20y16w208dgmhb11-libraries --no-default-libraries --library-file ~/git/ualib/agda-lattices/main/.agda/libraries --library standard-library --library agda-algebras --library agda-lattices --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-lattices/main/.agda
+  probe: load 0.5 s
+  probe: resolved by discovered, version 2.9.0, in 0.16 s
+~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+  agda: ~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+  probe: agda2-mode /nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/v81rfymb8ia9nsap20y16w208dgmhb11-libraries --no-default-libraries --library-file ~/git/ualib/agda-lattices/main/.agda/libraries --library standard-library --library agda-algebras --library agda-lattices --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-lattices/main/.agda
+  probe: load 0.6 s
+  probe: resolved by discovered, version 2.9.0, in 0.16 s
+~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+  agda: ~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+# exit 0, wall 9.9 s

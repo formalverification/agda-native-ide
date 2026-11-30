@@ -1,0 +1,55 @@
+# run pkg-groups-fls-groups, started 2026-11-29T00:59:12-07:00
+# CONFIG=<worktree>/emacs/test/batch-probe.el
+# CONFIG_UNDER_TEST=<worktree>/emacs/test/batch-config.el
+# AGDA_MODE_DIR=(the harness default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# files: ~/git/ualib/agda-groups/main/src/Groups.lagda.md ~/git/IO/fls/master/src/EssentialAgda.lagda.md ~/git/ualib/agda-groups/main/src/Groups.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+
+
+  probe: agda2-mode /nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/mrvzrqzq289jw6fnx20q9f8k3r76s3vn-libraries --no-default-libraries --library-file ~/git/ualib/agda-groups/main/.agda/libraries --library standard-library --library agda-algebras --library agda-groups --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-groups/main/.agda
+  probe: load 0.1 s
+  probe: resolved by discovered, version 2.9.0, in 0.13 s
+~/git/ualib/agda-groups/main/src/Groups.lagda.md
+  agda: ~/git/ualib/agda-groups/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+
+
+
+
+  probe: agda2-mode /nix/store/gzpsr6z9isk94cjy90j3ssdz0kbvyjx7-Agda-2.8.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-ba11/Agda-2.8.0/emacs-mode/
+  probe: real agda /nix/store/zsjx4aindiy6kvpsk2rlj80wz0fqbvc6-fls-agda-2.8.0/bin/agda
+  probe: args --with-compiler=/nix/store/y5hvpw6znhl7v3lb81ahadl6p8n8kyfh-ghc-9.10.3-with-packages/bin/ghc --interaction
+  probe: AGDA_DIR=/nix/store/a6qfbgdfzgmaljhwwp6s403nd322a8cw-agda-dir
+  probe: load 6.9 s
+  probe: resolved by discovered, version 2.8.0, in 0.30 s
+~/git/IO/fls/master/src/EssentialAgda.lagda.md
+  agda: ~/.cache/agda-for-project/package/fls-agdaWithPackages/f04832453cbcde278989ff1bcd2d339d/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+
+
+  probe: agda2-mode /nix/store/yzigqgsk60p19hj7ldnw2hkckrgswy8a-Agda-2.9.0-data/share/ghc-9.12.2/x86_64-linux-ghc-9.12.2-ec30/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/nn21fg3qhwv9rx7a3qnfnlhxxxab6xq6-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/mrvzrqzq289jw6fnx20q9f8k3r76s3vn-libraries --no-default-libraries --library-file ~/git/ualib/agda-groups/main/.agda/libraries --library standard-library --library agda-algebras --library agda-groups --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-groups/main/.agda
+  probe: load 0.2 s
+  probe: resolved by discovered, version 2.9.0, in 0.13 s
+~/git/ualib/agda-groups/main/src/Groups.lagda.md
+  agda: ~/git/ualib/agda-groups/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *All Done* 
+  highlighted: yes
+# exit 0, wall 13.6 s

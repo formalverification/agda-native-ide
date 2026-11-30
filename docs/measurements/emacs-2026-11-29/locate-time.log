@@ -1,0 +1,5 @@
+# --emacs-mode locate, ten calls per program, each under its answer's environment, 2026-11-29T01:09:01-07:00
+package ~/git/IO/fls/master/src/EssentialAgda.lagda.md: 8 ms per call (gzpsr6z9…)
+package $SCRATCH/agda-algebras/src/Setoid/Operations.lagda.md: 11 ms per call (yzigqgsk…)
+devshell ~/git/ualib/agda-groups/main/src/Groups.lagda.md: 11 ms per call (yzigqgsk…)
+devshell ~/git/ualib/agda-lattices/main/src/Lattices/Dual.lagda.md: 13 ms per call (95cx28xr…)

@@ -1,0 +1,40 @@
+# run control, started 2026-11-29T00:59:01-07:00
+# CONFIG=<worktree>/emacs/test/batch-probe.el
+# CONFIG_UNDER_TEST=$SCRATCH/main-pkg/test/batch-config.el
+# AGDA_MODE_DIR=(the harness default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# files: ~/git/ualib/agda-groups/main/src/Groups.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+
+Error: error ("More arguments than expected for ‘agda2-highlight-load-and-delete-action’ (nil, got (agda2-highlight-load-and-delete-action \"/tmp/agda2-mode3071056-0\" nil))")
+  mapbacktrace(#f(compiled-function (evald func args flags) #<bytecode -0x84b2526d8517d30>))
+  debug-early-backtrace()
+  debug-early(error (error "More arguments than expected for ‘agda2-highlight-load-and-delete-action’ (nil, got (agda2-highlight-load-and-delete-action \"/tmp/agda2-mode3071056-0\" nil))"))
+  error("More arguments than expected for `%S' (%S, got %S)" agda2-highlight-load-and-delete-action nil (agda2-highlight-load-and-delete-action "/tmp/agda2-mode3071056-0" nil))
+  agda2-exec-response((agda2-highlight-load-and-delete-action "/tmp/agda2-mode3071056-0" nil))
+  mapc(agda2-exec-response ((agda2-highlight-load-and-delete-action "/tmp/agda2-mode3071056-0" nil) (agda2-status-action "Checked") (agda2-info-action "*All Done*" "" nil)))
+  agda2-output-filter(#<process Agda2> "(agda2-highlight-load-and-delete-action \"/tmp/agda2-mode3071056-0\" nil)\n(agda2-status-action \"Checked\")\n(agda2-info-action \"*All Done*\" \"\" nil)\n((last . 1) . (agda2-goals-action '()))\nAgda2> ")
+  accept-process-output(nil 1)
+  (if seen nil (accept-process-output nil 1))
+  (while (and (< (- (float-time) start) timeout) (not seen)) (setq seen (and (get-buffer "*agda2*") (save-current-buffer (set-buffer "*agda2*") (save-excursion (goto-char (point-min)) (re-search-forward "(agda2-info-action \"\\*\\(All [^\"]*\\|Error\\)\\*" nil t))))) (if seen nil (accept-process-output nil 1)))
+  (let ((start (float-time)) (seen nil)) (while (and (< (- (float-time) start) timeout) (not seen)) (setq seen (and (get-buffer "*agda2*") (save-current-buffer (set-buffer "*agda2*") (save-excursion (goto-char (point-min)) (re-search-forward "(agda2-info-action \"\\*\\(All [^\"]*\\|Error\\)\\*" nil t))))) (if seen nil (accept-process-output nil 1))) (if (not (get-buffer "*agda2*")) '("(no *agda2* buffer)") (save-current-buffer (set-buffer "*agda2*") (let (out) (goto-char (point-min)) (while (re-search-forward "(agda2-info-action \"\\([^\"]*\\)\" \"\\([^\"]\\{0,200\\}\\)" nil t) (setq out (cons (format "%s %s" (match-string 1) (replace-regexp-in-string "\\\\n" " " (match-string 2))) out))) (or (nreverse out) (list (format "(no verdict in %ds)" timeout)))))))
+  (closure (t) (timeout) "Wait up to TIMEOUT seconds for a verdict line; return the info lines." (let ((start (float-time)) (seen nil)) (while (and (< (- (float-time) start) timeout) (not seen)) (setq seen (and (get-buffer "*agda2*") (save-current-buffer (set-buffer "*agda2*") (save-excursion (goto-char (point-min)) (re-search-forward "(agda2-info-action \"\\*\\(All [^\"]*\\|Error\\)\\*" nil t))))) (if seen nil (accept-process-output nil 1))) (if (not (get-buffer "*agda2*")) '("(no *agda2* buffer)") (save-current-buffer (set-buffer "*agda2*") (let (out) (goto-char (point-min)) (while (re-search-forward "(agda2-info-action \"\\([^\"]*\\)\" \"\\([^\"]\\{0,200\\}\\)" nil t) (setq out (cons (format "%s %s" (match-string 1) (replace-regexp-in-string "\\\\n" " " (match-string 2))) out))) (or (nreverse out) (list (format "(no verdict in %ds)" timeout))))))))(600)
+  apply((closure (t) (timeout) "Wait up to TIMEOUT seconds for a verdict line; return the info lines." (let ((start (float-time)) (seen nil)) (while (and (< (- (float-time) start) timeout) (not seen)) (setq seen (and (get-buffer "*agda2*") (save-current-buffer (set-buffer "*agda2*") (save-excursion (goto-char (point-min)) (re-search-forward "(agda2-info-action \"\\*\\(All [^\"]*\\|Error\\)\\*" nil t))))) (if seen nil (accept-process-output nil 1))) (if (not (get-buffer "*agda2*")) '("(no *agda2* buffer)") (save-current-buffer (set-buffer "*agda2*") (let (out) (goto-char (point-min)) (while (re-search-forward "(agda2-info-action \"\\([^\"]*\\)\" \"\\([^\"]\\{0,200\\}\\)" nil t) (setq out (cons (format "%s %s" (match-string 1) (replace-regexp-in-string "\\\\n" " " (match-string 2))) out))) (or (nreverse out) (list (format "(no verdict in %ds)" timeout)))))))) 600)
+  harneserror in process filter: More arguments than expected for ‘agda2-highlight-load-and-delete-action’ (nil, got (agda2-highlight-load-and-delete-action "/tmp/agda2-mode3071056-0" nil))
+s/verdict(600)
+  (let ((verdict (harness/verdict 600))) (message "%s\n  agda: %s\n  %s\n  highlighted: %s" file (harness/agda-line) (mapconcat #'identity verdict "\n  ") (if (text-property-not-all (point-min) (point-max) 'annotation-faces nil) "yes" "NO")))
+  (save-current-buffer (set-buffer (find-file-noselect (expand-file-name file))) (if (eq major-mode 'agda2-mode) nil (agda2-mode)) (harness/settle) (if (get-buffer "*agda2*") (progn (save-current-buffer (set-buffer "*agda2*") (erase-buffer)))) (condition-case err (agda2-load) (error (message "  agda2-load refused: %S" err))) (let ((verdict (harness/verdict 600))) (message "%s\n  agda: %s\n  %s\n  highlighted: %s" file (harness/agda-line) (mapconcat #'identity verdict "\n  ") (if (text-property-not-all (point-min) (point-max) 'annotation-faces nil) "yes" "NO"))))
+  (let ((file (car tail))) (save-current-buffer (set-buffer (find-file-noselect (expand-file-name file))) (if (eq major-mode 'agda2-mode) nil (agda2-mode)) (harness/settle) (if (get-buffer "*agda2*") (progn (save-current-buffer (set-buffer "*agda2*") (erase-buffer)))) (condition-case err (agda2-load) (error (message "  agda2-load refused: %S" err))) (let ((verdict (harness/verdict 600))) (message "%s\n  agda: %s\n  %s\n  highlighted: %s" file (harness/agda-line) (mapconcat #'identity verdict "\n  ") (if (text-property-not-all (point-min) (point-max) 'annotation-faces nil) "yes" "NO")))) (setq tail (cdr tail)))
+  (while tail (let ((file (car tail))) (save-current-buffer (set-buffer (find-file-noselect (expand-file-name file))) (if (eq major-mode 'agda2-mode) nil (agda2-mode)) (harness/settle) (if (get-buffer "*agda2*") (progn (save-current-buffer (set-buffer "*agda2*") (erase-buffer)))) (condition-case err (agda2-load) (error (message "  agda2-load refused: %S" err))) (let ((verdict (harness/verdict 600))) (message "%s\n  agda: %s\n  %s\n  highlighted: %s" file (harness/agda-line) (mapconcat #'identity verdict "\n  ") (if (text-property-not-all (point-min) (point-max) 'annotation-faces nil) "yes" "NO")))) (setq tail (cdr tail))))
+  (let ((tail (prog1 command-line-args-left (setq command-line-args-left nil)))) (while tail (let ((file (car tail))) (save-current-buffer (set-buffer (find-file-noselect (expand-file-name file))) (if (eq major-mode 'agda2-mode) nil (agda2-mode)) (harness/settle) (if (get-buffer "*agda2*") (progn (save-current-buffer (set-buffer "*agda2*") (erase-buffer)))) (condition-case err (agda2-load) (error (message "  agda2-load refused: %S" err))) (let ((verdict (harness/verdict 600))) (message "%s\n  agda: %s\n  %s\n  highlighted: %s" file (harness/agda-line) (mapconcat #'identity verdict "\n  ") (if (text-property-not-all (point-min) (point-max) 'annotation-faces nil) "yes" "NO")))) (setq tail (cdr tail)))))
+  load-with-code-conversion("~/git/williamdemeo/claude-tooling/main/global/skills/testing-agda-mode-in-batch-emacs/agda-mode-harness.el" "~/git/williamdemeo/claude-tooling/main/global/skills/testing-agda-mode-in-batch-emacs/agda-mode-harness.el" nil t)
+  command-line-1(("-l" "~/.claude/skills/testing-agda-mode-in-batch-emacs/agda-mode-harness.el" "~/git/ualib/agda-groups/main/src/Groups.lagda.md"))
+  command-line()
+  normal-top-level()
+# exit 255, wall 2.4 s

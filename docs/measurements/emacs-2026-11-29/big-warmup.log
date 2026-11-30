@@ -1,0 +1,43 @@
+# run big-warmup, started 2026-11-29T01:06:39-07:00
+# CONFIG=<worktree>/emacs/test/batch-probe.el
+# CONFIG_UNDER_TEST=<worktree>/emacs/test/batch-config.el
+# AGDA_MODE_DIR=(the harness default: the straight build of Doom)
+# AGDA_DIR unset, as in the Emacs of the user
+# files: ~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+Loading quail/latin-ltx...
+
+
+
+
+
+
+
+
+  probe: agda2-mode /nix/store/95cx28xrqs5cnaq2d2zb7m6285n8jr5h-Agda-2.9.0-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-b976/Agda-2.9.0/emacs-mode/
+  probe: real agda /nix/store/1axa6adsvwbz7wbck03d7wbsfdr1x8hq-Agda-2.9.0-bin/bin/agda
+  probe: args --with-compiler=/nix/store/iyypanjqg8pwsyxjfylpd5sqjhbripk3-ghc-9.10.3-with-packages/bin/ghc --library-file=/nix/store/v81rfymb8ia9nsap20y16w208dgmhb11-libraries --no-default-libraries --library-file ~/git/ualib/agda-lattices/main/.agda/libraries --library standard-library --library agda-algebras --library agda-lattices --interaction
+  probe: AGDA_DIR=~/git/ualib/agda-lattices/main/.agda
+  probe: load 80.2 s
+  probe: resolved by discovered, version 2.9.0, in 0.18 s
+~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md
+  agda: ~/git/ualib/agda-lattices/main/.agda/bin/agda --interaction
+  *Type-checking* 
+  *Type-checking* Checking Lattices.Nation.NoCycle (~/git/ualib/agda-lattices/main/src/Lattices/Nation/NoCycle.lagda.md).
+  *Type-checking*  Checking Lattices.Nation.Alternating (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Alternating.lagda.md).
+  *Type-checking*   Checking Lattices.Nation.BType (~/git/ualib/agda-lattices/main/src/Lattices/Nation/BType.lagda.md).
+  *Type-checking*    Checking Lattices.Nation.Cycle (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Cycle.lagda.md).
+  *Type-checking*     Checking Lattices.Bounded.Finite (~/git/ualib/agda-lattices/main/src/Lattices/Bounded/Finite.lagda.md).
+  *Type-checking*      Checking Lattices.Table (~/git/ualib/agda-lattices/main/src/Lattices/Table.lagda.md).
+  *Type-checking*       Checking Overture.Operations.Properties (~/git/ualib/agda-lattices/main/.deps/agda-algebras/src/Overture/Operations/Properties.lagda.md).
+  *Type-checking*     Checking Lattices.Nation.Kappa (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Kappa.lagda.md).
+  *Type-checking*      Checking Lattices.Nation.Order (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Order.lagda.md).
+  *Type-checking*   Checking Lattices.Nation.Extension (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Extension.lagda.md).
+  *Type-checking*    Checking Lattices.Nation.Lemma547 (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Lemma547.lagda.md).
+  *Type-checking*     Checking Lattices.Nation.Lemma542 (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Lemma542.lagda.md).
+  *Type-checking*      Checking Lattices.Nation.Configurations (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Configurations.lagda.md).
+  *Type-checking*     Checking Lattices.Nation.Subsequences (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Subsequences.lagda.md).
+  *Type-checking*    Checking Lattices.Nation.Lemma548 (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Lemma548.lagda.md).
+  *Type-checking*  Checking Lattices.Nation.Lemma551 (~/git/ualib/agda-lattices/main/src/Lattices/Nation/Lemma551.lagda.md).
+  *All Done* 
+  highlighted: yes
+# exit 0, wall 82.7 s

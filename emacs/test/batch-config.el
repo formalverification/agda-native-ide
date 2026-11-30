@@ -3,9 +3,9 @@
 ;; File: emacs/test/batch-config.el
 ;;
 ;; The configuration under test for the batch runs recorded in
-;; docs/measurements/emacs-2026-11-08.json: CONFIG_UNDER_TEST for
-;; batch-probe.el, under the testing-agda-mode-in-batch-emacs skill's
-;; harness.  It loads the package from this directory's parent and enables
+;; docs/measurements/emacs-2026-11-08.json and emacs-2026-11-29.json:
+;; CONFIG_UNDER_TEST for batch-probe.el, under the
+;; testing-agda-mode-in-batch-emacs skill's harness.  It loads the package from this directory's parent and enables
 ;; the mode, as an installed configuration would.
 ;;
 ;; Environment:

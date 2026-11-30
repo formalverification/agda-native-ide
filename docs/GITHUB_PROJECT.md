@@ -2315,6 +2315,137 @@ In VS Code two programs start Agda: agda-mode-vscode, which runs the last entry 
 [M7-2]: https://github.com/formalverification/agda-native-ide/issues/64
 [M9-1]: https://github.com/formalverification/agda-native-ide/issues/97
 
+---
+
+### Issue M9-4: Emacs: each Agda's own agda2-mode, so that the released Agda 2.9.0's replies are read (#110)
+
+**Labels:** `emacs`, `milestone-9-project-agda`
+
+agda-for-project.el ([#98]) starts each buffer's project's Agda and binds `agda2-version` to the version that Agda reports, so agda2-mode's version check passes for Agda 2.8.0 and 2.9.0 alike.  The check is all it passes: the elisp that sends commands and reads Agda's replies is still whichever agda2-mode is loaded, and the released Agda 2.9.0 changed the replies.  On 2026-11-27, in a Doom Emacs whose agda2-mode is the one Doom's `lang/agda` module pins (agda/agda commit `0d52fa2`, of Agda's development branch on 2025-12-07), `C-c C-l` on `src/Groups.lagda.md` of ualib/agda-groups, under its dev shell's Agda 2.9.0, printed the following once per highlighting reply:
+
+```
+error in process filter: agda2-exec-response: More arguments than expected for ‘agda2-highlight-load-and-delete-action’ (nil, got (agda2-highlight-load-and-delete-action "/tmp/agda2-mode<pid>-0" nil))
+```
+
+The error drops the rest of the output chunk it is in, so the buffer is not highlighted, and the status line and `*All Done*` can be lost with it.  The chooser and the trust step worked; the Agda was the right one.
+
+Make agda-for-project.el run each Agda with its own agda2-mode, and wait for the first prompt after a start, as follows.
+
+## What changed in the protocol
+
+The replies agda2-mode accepts, with their argument types, read from the `agda2-safe-function` property of each symbol (Doom's snapshot against the mode of the released 2.9.0; 2.8.0's mode evaluates a reply and lists none), are as follows:
+
++  `agda2-highlight-load-and-delete-action`: `(string)` became `(string t)`, the file and the buffer to paint.
++  `agda2-highlight-add-annotations`: `(boolean list list . #2)` became `(t boolean list . #2)`, again with the buffer first.
++  `agda2-verbose`: `(string)` became `(string t t . #2)`.
++  `agda2-solve-action` is new, `(integer string)`.
+
+**Why the session of 2026-11-08 passed.**  The session in `docs/notes/emacs.md` ran its Agda 2.9.0 from `1axa6adsvwbz…-Agda-2.9.0-bin`, a build with GHC 9.10.3 from before the change, whose own `agda2-highlight-load-and-delete-action` takes one argument, as the snapshot's does.  The released Agda 2.9.0, which agda-algebras pins from its commit `66c324f8` on and agda-groups' dev shell runs (`yzigqgsk…-Agda-2.9.0-data`, GHC 9.12.2), takes two.  Both answer `Agda version 2.9.0`, so nothing a version check reads tells them apart, and on 2026-11-27 agda-lattices' dev shell still ran the earlier build (`95cx28xr…-Agda-2.9.0-data`, the same one), so one Emacs meets both protocols under one version number.  The note's "the loads and highlighting of these runs worked under 2.7.0.1, 2.8.0 and 2.9.0 alike" therefore holds for that build and not for the release.  Also, the batch harness the note cites reported only Agda's verdict until 2026-11-27, so a run could pass with its highlighting dropped; it now also prints `highlighted: yes` or `NO`, read from the `annotation-faces` text property that agda2-mode's highlighting sets.
+
+## A second defect: the first prompt
+
+`agda2-load`, `agda2-go`, `agda2-term` and `agda2-send-command` read the same in 2.8.0's mode, the snapshot and 2.9.0's, but `agda2-restart` does not.  2.9.0's sets `agda2-in-progress` to `busy` and waits for Agda's first prompt (its comment names the race), and the older ones return before the prompt is read.  agda-for-project's load advice restarts and loads at once, so under an older restart the load is sent first, the startup prompt is then taken as the load's end (which clears `agda2-highlight-in-progress`), and the load's highlighting is dropped with no error shown.  A swap of elisp alone meets it: the restart that runs just after a swap is the one loaded before it, so a switch from a 2.8.0 project to a 2.9.0 one runs 2.8.0's restart against 2.9.0.
+
+## The fix, tested as a stopgap
+
+A block in William's Doom configuration, around `agda2-restart` inside agda-for-project's advice (depth 90, so that the program, its arguments and its environment are already bound), does the following:
+
++  **Load the started Agda's own mode.**  Ask the program for it with `<program> --emacs-mode locate` (28 ms for a dev shell's wrapper), and when the directory differs from the loaded mode's, load `eri`, `annotation`, `agda2-queue`, `agda-input`, `agda2-highlight`, `agda2-abbrevs` and `agda2-mode` from it.  nadvice keeps the advice across the reload.
++  **Wait for the first prompt.**  After the start, unless the process has already printed its prompt, set `agda2-in-progress` to `busy` and wait for the filter to clear it, with a timeout.  A `:before` advice on `agda2-output-filter` marks the process when a chunk holds `agda2-output-prompt`.  Searching `*agda2*` for the prompt does not work: the first prompt arrives as a chunk of its own, which the filter does not echo there.
+
+Measured 2026-11-27 in `emacs --batch` with the batch harness, agda-for-project.el as installed from this repository's `main` (`75b1387`), and each project's real Agda, as follows:
+
+| Files loaded in turn | Result |
+|---|---|
+| control: agda-groups, Doom's agda2-mode, agda-for-project alone | exit 255 at the first load, with the error above |
+| the elisp swap without the wait: agda-groups, fls, agda-groups | all `*All Done*`; the third `highlighted: NO` |
+| the same file of agda-groups twice | both `*All Done*`, highlighted, under 2.9.0's mode |
+| agda-groups, fls (Agda 2.8.0), agda-groups | each `*All Done*`, highlighted, under its own Agda's mode |
+| fls, agda-groups, fls | each `*All Done*`, highlighted, under its own Agda's mode |
+| agda-groups, agda-lattices, agda-groups | each `*All Done*`, highlighted, under its own Agda's mode (the release's, the earlier build's, the release's) |
+
+No run of the fix had a filter error or a warning.
+
+<details><summary>The stopgap, as tested (58 lines)</summary>
+
+```elisp
+;; Each Agda talks to its own agda2-mode (2026-11-27).  Agda's Emacs protocol
+;; changes between versions: 2.9.0 names the target buffer in its
+;; highlighting replies, and the agda2-mode Doom installs (a snapshot of
+;; Agda's development branch from before that change) refuses them ("More
+;; arguments than expected for `agda2-highlight-load-and-delete-action'"),
+;; losing the rest of each reply.  So when agda-for-project starts an Agda,
+;; load that Agda's own agda2-mode, from `--emacs-mode locate', if another
+;; is loaded; advice survives the reload.
+;;
+;; Agda 2.9.0's agda2-restart also waits for Agda's first prompt, and older
+;; ones (2.8.0's, Doom's snapshot's) return before it is read; a command
+;; sent then is taken as finished when the prompt arrives, and its
+;; highlighting is dropped.  agda-for-project restarts Agda just before a
+;; load, and the restart that runs is the one loaded before the swap, so
+;; wait for that prompt here when it is unread.
+(defvar my/agda2-mode-dir
+  (when-let* ((lib (locate-library "agda2-mode"))) (file-name-directory lib))
+  "The directory of the agda2-mode elisp loaded now.")
+
+(defun my/agda2-mode-dir-of (program)
+  "The directory of PROGRAM's own agda2-mode, or nil."
+  (with-temp-buffer
+    (when (eql 0 (ignore-errors (call-process program nil t nil "--emacs-mode" "locate")))
+      (let ((el (car (last (split-string (buffer-string) "\n" t)))))
+        (and el (file-exists-p el) (file-name-directory el))))))
+
+(defun my/agda2-mode-for-program (restart &rest args)
+  "Around `agda2-restart', inside agda-for-project's advice.
+Load the elisp of the Agda about to start, then wait for its first
+prompt.  RESTART is the original function and ARGS its arguments."
+  (let ((dir (and (stringp agda2-program-name)
+                  (my/agda2-mode-dir-of agda2-program-name))))
+    (when (and dir (not (equal (file-truename dir)
+                               (and my/agda2-mode-dir (file-truename my/agda2-mode-dir)))))
+      (dolist (f '("eri" "annotation" "agda2-queue" "agda-input"
+                   "agda2-highlight" "agda2-abbrevs" "agda2-mode"))
+        (load (expand-file-name f dir) nil t))
+      (setq my/agda2-mode-dir dir)
+      (message "agda2-mode: loaded the elisp of %s" agda2-program-name)))
+  (prog1 (apply restart args)
+    (when (and (boundp 'agda2-process) (process-live-p agda2-process)
+               (not (process-get agda2-process 'my/agda2-prompted)))
+      (setq agda2-in-progress 'busy)
+      (while agda2-in-progress
+        (unless (accept-process-output agda2-process 10 nil t)
+          (setq agda2-in-progress nil)
+          (error "Agda printed no prompt in 10 s"))))))
+
+(defun my/agda2-note-prompt (proc chunk)
+  "Before `agda2-output-filter': note that PROC has printed its prompt.
+CHUNK is the output; the first prompt arrives as a chunk of its own,
+which the filter does not echo to *agda2*."
+  (when (string-search agda2-output-prompt chunk)
+    (process-put proc 'my/agda2-prompted t)))
+
+(with-eval-after-load 'agda2-mode
+  (advice-add 'agda2-restart :around #'my/agda2-mode-for-program '((depth . 90)))
+  (advice-add 'agda2-output-filter :before #'my/agda2-note-prompt))
+```
+
+</details>
+
+## What to do
+
++  **Put both parts into agda-for-project.el**, behind an option that is on by default, and state in the Commentary which files it reloads and when.  Decide what a start does when `--emacs-mode locate` fails or prints no file (a wrapper that refuses the flag, an Agda built without its data directory): keep the loaded mode and say so once in the echo area, or refuse the start.
++  **Check what a reload keeps.**  `load` redefines every `defun` and every `agda2-safe-function` property, but keeps every `defvar` already set: the keymap, options the user customized, the faces' defaults.  Find out whether a later mode needs a variable whose value changed (a keymap entry for a new command, say), and whether a buffer already in agda2-mode keeps working after the swap until its next `C-c C-l`.
++  **`C-c C-=` on Agda 2.8.0** is a stated limit ("The mode of Agda 2.9.0 sends `Cmd_constraints` with a normalization argument, which Agda 2.8.0 does not read").  With 2.8.0's own mode loaded for a 2.8.0 project it may simply work; test it and keep or drop the limit by the result.
++  **Correct `docs/notes/emacs.md`**: "What the package does" (both start under one mode, and now both are read by their own mode), the session of 2026-11-08 (which 2.9.0 it ran), and the Limits, with the protocol change, the race and the measurements.  Archive the new runs under `docs/measurements/` with their date and machine, as the 2026-11-08 runs are.
+
+## Acceptance criteria
+
++  In `emacs --batch`, with the batch harness and a control that reproduces the error first (Doom's agda2-mode, or another older than the released 2.9.0, with agda-for-project-mode as it is on `main`), one session loads files of formal-ledger-specifications (Agda 2.8.0), agda-algebras (the released Agda 2.9.0) and agda-lattices (an earlier build of 2.9.0, while its pin lags) in turn, in each order of the table above, and every load ends `*All Done*`, `highlighted: yes`, under its own Agda and its own agda2-mode, with no filter error.
++  `make emacs-test` covers the locate-and-load step against a stub program and a fixture mode directory, a start whose locate fails, and the wait for the first prompt.
++  `docs/notes/emacs.md` states the protocol change and the fix, and says which Agda 2.9.0 its earlier session ran.
+
+[#98]: https://github.com/formalverification/agda-native-ide/issues/98
+
 <!-- END GENERATED: milestone-9 -->
 
 ## Unplanned work
