@@ -235,25 +235,28 @@ its `agda-master` branch, its `39631ce9` ported to v2.3, and its `fbf6ce16` and
 
 ## agda-algebras' sources, built here
 
-`static/agda-algebras-sources.zip` is agda-algebras at [ualib/agda-algebras]
-`66c324f89de176c2d5b4d3513d76034e4ffff2dd` (its `master` on 2026-11-25, the
-merge of its PR 642, which moved it to Agda 2.9.0 and the standard library
-2.4.1, its issue 597; `d32f045f`, of 2026-10-15, until [#108]), unchanged:
-`agda-algebras.agda-lib`, `src/`, and the license texts its `NOTICE` names for
-them (`LICENSE`, `LICENSE-data`, `NOTICE`), under `agda-algebras/`, 348 files
-(356 at `d32f045f`).  The flake builds it (`mkAgdaAlgebrasSources` in
-`flake.nix`) from the commit `agdaAlgebras` pins, fetched by its NAR hash,
-deflated, with every entry dated 1980-01-01 and in a fixed order, so that its
-bytes depend on the commit alone; the same derivation is the input of
-agda-algebras' interfaces and their index ([#12]), which records this digest,
-and the page mounts it at `/agda-algebras`, a library the playground's project
-depends on ([#11]). License: Apache-2.0, the library's own for `src/`
-(`LICENSE`, with its `NOTICE`); `licenses/agda-algebras/` holds both, copied
-from the archive.
+`static/agda-algebras-sources.zip` is agda-algebras' release v3.0.0, the commit
+its tag `v3.0.0` names in [ualib/agda-algebras],
+`a986958a6985c3e978148ffbe999e5d2a08f9e25` (2026-12-01; archived by Zenodo as
+[10.5281/zenodo.24706697][aa-zenodo]), unchanged: `agda-algebras.agda-lib`,
+`src/`, and the license texts its `NOTICE` names for them (`LICENSE`,
+`LICENSE-data`, `NOTICE`), under `agda-algebras/`, 348 files (356 at
+`d32f045f`).  Earlier pins: `d32f045f` (2026-10-15) until [#108], then
+`66c324f8` (its `master` on 2026-11-25, the merge of its PR 642, which moved it
+to Agda 2.9.0 and the standard library 2.4.1) until [#112]; the release needs
+the same Agda and standard library.  The flake builds it
+(`mkAgdaAlgebrasSources` in `flake.nix`) from the commit `agdaAlgebras` pins,
+fetched by its NAR hash, deflated, with every entry dated 1980-01-01 and in a
+fixed order, so that its bytes depend on the commit alone; the same derivation
+is the input of agda-algebras' interfaces and their index ([#12]), which
+records this digest, and the page mounts it at `/agda-algebras`, a library the
+playground's project depends on ([#11]).  License: Apache-2.0, the library's
+own for `src/` (`LICENSE`, with its `NOTICE`); `licenses/agda-algebras/` holds
+both, copied from the archive.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `static/agda-algebras-sources.zip` | 1,006,145 | `79fd84ddaae69f76c71acd99911157f5027bdcaf71993cab088445b890ff07eb` |
+| `static/agda-algebras-sources.zip` | 1,007,245 | `a6b43d9310655a0f3c6ce007543620b00a420a62e3cee2b616ae5993940dbe03` |
 
 `static/agda-algebras-modules.json` is the list of the modules in that
 archive, which the Explorer shows ([#9]): each module's dotted name, its
@@ -266,30 +269,31 @@ derived from the sources the section above names, under their license.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `static/agda-algebras-modules.json` | 58,528 | `9aa69bbec967e0a55aa51f00de1e62fbd2616f760b00b9eb344d64e689527dfb` |
+| `static/agda-algebras-modules.json` | 58,528 | `7a8c7e68c88cad9989ff9dc36e7cfa98359e0bc8d7666f2875ba181d44f18b5f` |
 
 ## agda-algebras' interface archives, built here
 
 `static/agda-algebras/` holds agda-algebras' archive index, `index.json`, and
-its 392 interface archives, `interfaces/*.zip` (398 at `d32f045f`), as `nix
-build .#agda-algebras-archives` writes them ([#12]), copied by `make assets`
-and the site's derivation ([#14]).  The interfaces are built in the Nix sandbox
-by the compiler's own plain `agda.wasm` from the sources above and the standard
-library 2.4.1, and packed with their index from Agda's own dependency graph;
-the build reproduces byte for byte, here and on GitHub's runner
-(`docs/notes/library-archives.md`).  `make assets-check` compares the directory
-with the flake's, and the site's build refuses an archive whose bytes are not
-the SHA-256 the index records for it, so the index's digest, below, names every
-archive.  Licenses: agda-algebras' interfaces are Apache-2.0, like its sources,
-since an interface holds its module's source text; the standard library's are
-MIT, like its sources; the index is a machine-extracted representation under
-agda-algebras' `LICENSE-data` (Apache-2.0 or CC0-1.0), which
-`licenses/agda-algebras/` holds, copied from the sources archive.
+its 406 interface archives, `interfaces/*.zip` (398 at `d32f045f`, 392 at
+`66c324f8`), as `nix build .#agda-algebras-archives` writes them ([#12]),
+copied by `make assets` and the site's derivation ([#14]).  The interfaces are
+built in the Nix sandbox by the compiler's own plain `agda.wasm` from the
+sources above and the standard library 2.4.1, and packed with their index from
+Agda's own dependency graph; the build reproduces byte for byte, here and on
+GitHub's runner (`docs/notes/library-archives.md`).  `make assets-check`
+compares the directory with the flake's, and the site's build refuses an
+archive whose bytes are not the SHA-256 the index records for it, so the
+index's digest, below, names every archive.  Licenses: agda-algebras'
+interfaces are Apache-2.0, like its sources, since an interface holds its
+module's source text; the standard library's are MIT, like its sources; the
+index is a machine-extracted representation under agda-algebras' `LICENSE-data`
+(Apache-2.0 or CC0-1.0), which `licenses/agda-algebras/` holds, copied from the
+sources archive.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `static/agda-algebras/index.json` | 281,652 | `5250de96b2ffad06771512da6d0b0893c1ea709eaaa7251eb7709e96228374d3` |
-| `static/agda-algebras/interfaces/` | 73,285,365 (392 files) | each the index's |
+| `static/agda-algebras/index.json` | 286,783 | `9a3d0f2d5da9e21d36fbce2ddc70cf7edee11af8a3495574d0ab6741d2ad0281` |
+| `static/agda-algebras/interfaces/` | 70,858,008 (406 files) | each the index's |
 
 ## Retired pins
 
@@ -520,9 +524,12 @@ Each change is its own commit, named here by its subject.
 [#62]: https://github.com/formalverification/agda-native-ide/issues/62
 [#64]: https://github.com/formalverification/agda-native-ide/issues/64
 [#96]: https://github.com/formalverification/agda-native-ide/issues/96
+[#108]: https://github.com/formalverification/agda-native-ide/issues/108
+[#112]: https://github.com/formalverification/agda-native-ide/issues/112
 [agda-web/als-demo]: https://github.com/agda-web/als-demo
 [agda/agda]: https://github.com/agda/agda
 [ualib/agda-algebras]: https://github.com/ualib/agda-algebras
+[aa-zenodo]: https://doi.org/10.5281/zenodo.24706697
 [cormullion/juliamono]: https://github.com/cormullion/juliamono
 [plfa/plfa.github.io]: https://github.com/plfa/plfa.github.io
 [gzuidhof/coi-serviceworker]: https://github.com/gzuidhof/coi-serviceworker
