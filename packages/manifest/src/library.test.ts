@@ -102,7 +102,7 @@ describe("the archive index", () => {
     const parsed = parseArchiveIndex(shipped);
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    expect(Object.keys(parsed.value.archives)).toHaveLength(392);
+    expect(Object.keys(parsed.value.archives)).toHaveLength(406);
     expect(parsed.value.roots).toHaveLength(343);
   });
 
@@ -163,7 +163,7 @@ describe("the plan of an import", () => {
     for (const roots of sets) expect(planArchives(parsed.value, roots), roots.join()).toEqual(needs(shipped, roots));
     // The browser check's import, and the milestone's.
     expect(planArchives(parsed.value, ["Overture.Signatures"])).toMatchObject({ archives: { length: 3 }, bytes: 223_215 });
-    expect(planArchives(parsed.value, ["Setoid.Varieties.HSP"])).toMatchObject({ archives: { length: 132 }, bytes: 40_436_566 });
+    expect(planArchives(parsed.value, ["Setoid.Varieties.HSP"])).toMatchObject({ archives: { length: 53 }, bytes: 9_514_348 });
   });
 });
 
