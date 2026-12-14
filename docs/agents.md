@@ -231,7 +231,7 @@ agda-native-air's are not yet, as follows:
    2026-11-24, at its `f66cd987`).
 +  agda-algebras does not match either: the launcher's shell registers
    agda-native-air's pin, `4662373d` (2026-09-07), and the page pins
-   `66c324f8`.
+   agda-algebras' release v3.0.0, `a986958a` (since [#112]).
 
 **Whether the native Agda must match the page's**.  For a verdict, it
 must.  A session's `check_file` is evidence about the page only when it ran
@@ -397,5 +397,6 @@ this page gains how each harness registers them.
 [#63]: https://github.com/formalverification/agda-native-ide/issues/63
 [#65]: https://github.com/formalverification/agda-native-ide/issues/65
 [#108]: https://github.com/formalverification/agda-native-ide/issues/108
+[#112]: https://github.com/formalverification/agda-native-ide/issues/112
 [claude-tooling#27]: https://github.com/williamdemeo/claude-tooling/issues/27
 [claude-tooling#49]: https://github.com/williamdemeo/claude-tooling/pull/49

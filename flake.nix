@@ -41,10 +41,11 @@
   # The companion's real command tests use the page's Agda source commit,
   # compiled natively (the tag v2.9.0 since issue 108), and a copied public
   # library module, agda-algebras' Overture.Basic, as their fixture, at the
-  # commit the page's archives are built from.
+  # commit the page's archives are built from: the release v3.0.0 since
+  # issue 112.
   inputs.native-agda.url = "github:agda/agda/da046d6903b7f587f5add669650e52f378f57834";
   inputs.companion-fixture = {
-    url = "github:ualib/agda-algebras/66c324f89de176c2d5b4d3513d76034e4ffff2dd";
+    url = "github:ualib/agda-algebras/a986958a6985c3e978148ffbe999e5d2a08f9e25";
     flake = false;
   };
   # The WebAssembly toolchain of the compiler (issue 58): GHC 9.10 for
@@ -208,10 +209,11 @@
       # move to another commit, change rev and hash together (with
       # lib.fakeHash, the build reports the hash).
       agdaAlgebras = {
-        # master, 2026-11-25: the merge of ualib/agda-algebras PR 642, its
-        # move to Agda 2.9.0 and standard-library 2.4.1 (issue 597 there).
-        rev = "66c324f89de176c2d5b4d3513d76034e4ffff2dd";
-        hash = "sha256-KdkzADcULxAIleOn1xNjq2uxyGvbFW36ympcIKrZ+Gc=";
+        # The release v3.0.0, 2026-12-01: the commit its tag names (Zenodo,
+        # 10.5281/zenodo.24706697), on the same Agda 2.9.0 and
+        # standard-library 2.4.1 as the commit before it (issue 112).
+        rev = "a986958a6985c3e978148ffbe999e5d2a08f9e25";
+        hash = "sha256-6NQRS6ubi4IxEHBpgCB8yEwRdzqmY+w4reSBXbv9qoM=";
       };
       agdaAlgebrasSource = pkgs: pkgs.fetchFromGitHub {
         owner = "ualib";

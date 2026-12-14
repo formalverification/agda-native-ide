@@ -13,10 +13,11 @@ File: `agda-native-ide/docs/adr/0001-runtime.md`
    a browser cannot run it (§ 9).  Since 2026-10-13 it mounts the interface
    archives a check's imports need, after stating their bytes (§ 12), and
    since 2026-11-25 it runs the released Agda 2.9.0 with the standard
-   library 2.4.1 (§ 13).
+   library 2.4.1 (§ 13), and since 2026-12-13 it serves agda-algebras'
+   release v3.0.0 (§ 14).
 +  **Date**: 2026-10-04; § 7 2026-10-07; § 8 and § 9 2026-10-08; § 10
    2026-10-11 and 2026-10-12; § 11 2026-10-12; § 12 2026-10-13; § 13
-   2026-11-25.
+   2026-11-25; § 14 2026-12-13.
 +  **Tracking**: [#7] (this record); [#2] (the fork), [#48] (the notice),
    [#4] (the pins; its mirror and rebuild stay open), [#3] (its dev-shell
    clause); [#30] (the second lane); [#53] (the license questions deferred
@@ -24,7 +25,8 @@ File: `agda-native-ide/docs/adr/0001-runtime.md`
    § 7); [#59] (the reactor and the drive in one worker, § 8); [#8] (the
    page's notices, § 9); [#12] and [#13] (the library archives, § 10);
    [#11] (the playground's project, § 11); [#14] (mounting what the
-   imports need, § 12); [#108] (the releases, § 13).
+   imports need, § 12); [#108] (the releases, § 13); [#112]
+   (agda-algebras' release, § 14).
 +  **Ancestry**: agda-native-air's [browser IDE proposal][proposal], § 1
    "Fork the runtime"; agda-algebras PR [585][pr-585] and its
    [ADR-011][adr-011], which built and measured the second lane; the
@@ -87,7 +89,9 @@ agda-algebras' archives are built and checked for it since 2026-10-11
 (§ 10), and since 2026-10-12 the playground's `Main` is a project of its
 own over agda-algebras, under the library's options line (§ 11); since
 2026-10-13 the site carries those archives, and the page mounts the ones a
-check's imports need, after stating their bytes and asking (§ 12).
+check's imports need, after stating their bytes and asking (§ 12); since
+2026-12-13 the library it serves is agda-algebras' release v3.0.0, one a
+reader can cite (§ 14).
 Hosting ([#6]), the license review before the repository goes public
 ([#53]), and the second lane, the plain checker as the verdict of record
 ([#30]), remain.
@@ -1270,7 +1274,96 @@ compiler's pin (row 22).
 
 ---
 
-## 14.  Decision log
+## 14.  agda-algebras' release
+
+(See also [#112], [#108], [#12], [#13], and
+[`docs/provenance.md`][provenance].)
+
+**Decision**.  The page serves agda-algebras' release v3.0.0, so that the
+library a reader opens is one they can cite (William, 2026-12-01, the day
+of the release).  Only the library's pin moves.
+
++  **The pin**: `agdaAlgebras` in `flake.nix`, and the `companion-fixture`
+   input, at `a986958a`, the commit agda-algebras' tag `v3.0.0` names,
+   archived by Zenodo as [10.5281/zenodo.24706697][aa-zenodo]; 19 commits
+   after § 13's `66c324f8`.  Its sources, module list, interfaces and
+   archives are rebuilt from it, as § 10 builds them.
++  **Nothing else moves**: agda-algebras' own `flake.lock` is the same at
+   both commits (Agda at the tag `v2.9.0`), and both depend on
+   `standard-library-2.4`, so the compiler, the language server,
+   `agda-data.zip` and the standard library's archive stay as § 13 left
+   them.
++  **Every interface is still built by the wasm32 compiler** (row 20).
+   The release also exports a native package with interfaces, which its CI
+   pushes to the formalverification cache; the page cannot use them, since
+   Agda 2.9.0's interfaces do not cross word sizes.
++  **The companion's fixture** is the same file: `src/Overture/Basic.lagda.md`
+   is one blob (`0df4266f`) at both commits, so the companion's real-command
+   tests read the same input.
+
+**Evidence**.  Measured 2026-12-13 (UTC) on this workstation (20 cores,
+64 GB, Nix 2.36.0), with other sessions' work running beside these, so the
+times are upper bounds; [#112]'s findings have each run.
+
++  **The release is mostly precise imports** (agda-algebras' issue 643:
+   each name imported from the module that defines it, never from a
+   barrel, a module that only re-exports others).  It changes 126 of the
+   343 modules (376 lines in, 316 out), adds, removes and renames none,
+   and the module list differs only in its commit.
++  **The library checks whole under the compiler**: the interfaces build
+   checked all 343 of agda-algebras' modules and the same 253 of the
+   standard library's in 1,211 s (641 s in § 13, on a quieter machine);
+   the cold check passed 343 of 343, its two controls 2 lines each, in
+   330 s (318 s).
++  **The closures shrink, as precise imports should**: no root's closure
+   grows, 222 of the 343 shrink and 121 keep their size.  The median root
+   needs 116 modules and 8,706,096 bytes (241 and 28,551,291 before), and
+   39 roots need more than 25 MiB (176).  `Setoid.Varieties.HSP`, the
+   milestone's import, needs 110 modules in 53 archives, 9,514,348 bytes
+   (315, 132 and 40,436,566); `Setoid.Algebras.Basic` 74 modules,
+   4,777,940 bytes (181 and 17,773,183); `Overture.Basic` is unchanged
+   (66 and 4,438,062), and the whole library, the root `agda-algebras`,
+   still 595 modules, in 68,462,992 bytes (70,799,674).
++  **agda-algebras' interfaces shrink**: 35,483,344 bytes, against
+   37,911,009.  Of the 126 changed modules, 125 have smaller interfaces
+   (2,244,842 bytes in all), and the Preface's grows by 49 bytes, its
+   citing paragraph (an interface holds its module's source text); the
+   other 217 change by 182,823 bytes net, as the interfaces they import
+   change.  The standard library's 253 interfaces are the same bytes.
++  **More standard-library groups, of the same bytes**: 406 archives,
+   70,858,008 bytes (392 and 73,285,365): one per agda-algebras module, and
+   63 standard-library groups against 49, since a group is the modules
+   reached by one set of agda-algebras modules, and precise imports make
+   those sets more varied.  The groups hold 35,292,502 bytes (35,292,194),
+   the 14 more zip headers' difference.  So 33 roots fetch more bytes than
+   before, at most 1,913 (`Exercises`), each with the same number of
+   modules: a few more archives' headers, and interfaces grown as above.
++  **The shipped files**: the sources archive is 1,007,245 bytes, 348
+   files (1,006,145, 348); the module list 58,528 bytes (the same length,
+   only its commit changes); the index 286,783 (281,652).
++  **[#13]'s gate passes**: in headless Chromium 149 under the site's
+   reactor, each root in a fresh session with only its archives, 343 of
+   343 checked `Main` alone and both controls checked 2 modules, in 540 s
+   four at once.  The baseline, main's site and archives, passed 343 of
+   343 in 983 s, but beside this section's interfaces build (a load
+   average of 17 at its end), so its times are upper bounds.  Summed over
+   the roots, loading took 1,647 s (3,305 s); `Setoid.Varieties.HSP`
+   loaded in 3.2 s (13.3 s), and the gate measured 106 MB of memory for it
+   (416 MB).
++  **The tests**: `make test` passes all 5,552 tests with the assets in
+   place, once two expectations follow the new index (406 archives; the
+   HSP plan's 53 archives and 9,514,348 bytes); `make check`, the browser
+   check (with its HSP import) and the notices check pass; `nix build
+   .#agda-algebras-archives --rebuild` and `.#agda-algebras-interfaces
+   --rebuild` build the same bytes again.  The companion's host test stops
+   at its window search here, before any Agda work, as in § 13; its 20
+   unit tests pass, and CI's companion job is the check.
+
+**Status**.  Adopted in [#112]'s pull request.
+
+---
+
+## 15.  Decision log
 
 | # | Decision | Status | Evidence |
 |---|---|---|---|
@@ -1329,6 +1422,7 @@ compiler's pin (row 22).
 | 53 | The binaries live in a new release, `agda-2.9.0-da046d6-als-11`; a release does not change once published | Adopted ([#108]) | The release's directory carries its sources, patches, plans, NOTICE and license texts, as row 19's (§ 13) |
 | 54 | The page ships the standard library 2.4.1 as released; `stdlib/patches/` is removed; supersedes row 21 | Adopted (William, 2026-11-24, 2.4.1 rather than a wait for 3.0) | All 1,187 modules check under the native Agda at the tag; the 253 agda-algebras imports under `agda.wasm` (§ 13) |
 | 55 | agda-algebras' sources, module list and archives come from `66c324f8`, its own move to the releases, built by the new `agda.wasm`; the companion's fixture and the native Agda move with them | Adopted ([#108]) | Every shipped interface at the tag's format, 202610261; the gate 343 of 343 under the page's reactor, the controls 2 and 2 (§ 13) |
+| 56 | agda-algebras' sources, module list and archives come from its release v3.0.0, `a986958a`, and the companion's fixture with them; supersedes row 55's commit; the toolchain stays | Adopted ([#112], 2026-12-13; William, 2026-12-01) | The same Agda and standard library; the closures shrink (median 241 to 116 modules), 406 archives, 70,858,008 bytes; the gate 343 of 343, the controls 2 and 2 (§ 14) |
 
 ---
 
@@ -1346,7 +1440,7 @@ compiler's pin (row 22).
    notice), [#49] (the builtins), [#50] (the drive), [#53] (the license review
    before going public), [#58] (the 2.9.0 compiler), [#59] (the reactor),
    [#61] (the library under 2.9.0), [#62] (the shared core), [#64] (the
-   native engine), [#108] (the releases).
+   native engine), [#108] (the releases), [#112] (agda-algebras' release).
 +  **Elsewhere**: agda-algebras PR [585][pr-585] and its [ADR-011][adr-011];
    agda-native-air's [browser IDE proposal][proposal]; [plfa-playground][upstream]
    at `ae0aa84c`.
@@ -1442,6 +1536,8 @@ compiler's pin (row 22).
 [#62]: https://github.com/formalverification/agda-native-ide/issues/62
 [#64]: https://github.com/formalverification/agda-native-ide/issues/64
 [#108]: https://github.com/formalverification/agda-native-ide/issues/108
+[#112]: https://github.com/formalverification/agda-native-ide/issues/112
+[aa-zenodo]: https://doi.org/10.5281/zenodo.24706697
 [ualib/agda-algebras#597]: https://github.com/ualib/agda-algebras/issues/597
 [pr-585]: https://github.com/ualib/agda-algebras/pull/585
 [adr-011]: https://github.com/ualib/agda-algebras/blob/577-an-interactive-agda-proof-environment/docs/adr/011-interactive-playground.md

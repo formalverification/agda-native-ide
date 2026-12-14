@@ -1694,6 +1694,42 @@ Agda accepts an interface only from the same Agda, so the archives [M1-4] ships 
 [#58]: https://github.com/formalverification/agda-native-ide/issues/58
 [#59]: https://github.com/formalverification/agda-native-ide/issues/59
 
+---
+
+### Issue M1-18: agda-algebras' release v3.0.0 as the IDE's library: its sources, archives and the companion's fixture (#112)
+
+**Labels:** `milestone-1-library-ide`, `libraries`, `build`, `provenance`
+
+## Description
+
+agda-algebras released v3.0.0 on 2026-12-01: the tag names commit `a986958a6985c3e978148ffbe999e5d2a08f9e25`, and Zenodo archived it as [10.5281/zenodo.24706697](https://doi.org/10.5281/zenodo.24706697).  The IDE serves agda-algebras at `66c324f8` (its master on 2026-11-25, chosen by [#108]): the sources zip and the interface archives the page mounts at `/agda-algebras`, and the companion's real-command tests, whose fixture is agda-algebras' `Overture.Basic` at the same commit.  This issue moves both to the release, so that the library a reader opens is one they can cite, as [#108] moved them from `d32f045f` to `66c324f8`.
+
+What moves and what does not, checked 2026-12-01 against agda-algebras' own history:
+
++  **The toolchain does not move**.  agda-algebras' `flake.lock` is identical at `66c324f8` and at the tag (Agda at `da046d69`, the tag v2.9.0; nixpkgs at `4014d8bb`), and both depend on `standard-library-2.4`, so the compiler, the language server and the standard library's archives stay as they are.
++  **The library moves by 19 commits**: 126 files under `src/` change (376 insertions, 316 deletions), with 343 modules at both commits.  Most of the change is agda-algebras' precise imports (each name imported from the module that defines it, never from a barrel), so the import closures, and with them the archives' per-closure contents and sizes, change; the Preface's citing paragraph changes too.  The release's changelog has the rest.
+
+## Tasks
+
++  [ ] `flake.nix`: `agdaAlgebras.rev` and `hash` (the build reports the hash under `lib.fakeHash`), and the `companion-fixture` input, both at the commit the tag names; the comments name the release.
++  [ ] Rebuild: `nix build .#agda-algebras-archives`, then `make assets` and `make assets-check`; compare the archives' module count, sizes and closures with [#108]'s figures and record the differences.
++  [ ] Gates: `make library-gate` (the archives under the page's language server, in headless Chromium), the companion's tests that use the fixture, `make test` and `make check`, and CI.
++  [ ] Texts that state the current pin: `NOTICE` (item 6), `docs/provenance.md` (the section on agda-algebras' sources), ADR 0001's decision log (a new row, the old one kept as a record), `docs/agents.md`, and any other line that names `66c324f8` as current; dated measurements stay as they are.
+
+## Acceptance criteria
+
++  [ ] The archives and the fixture are built from the commit the tag v3.0.0 names, and `make library-gate` and CI pass.
++  [ ] `git grep 66c324f8` finds only dated records.
++  [ ] The pull request gives the archives' figures beside [#108]'s.
+
+## Out of scope
+
++  The compiler, the language server, the standard library and nixpkgs: the release did not move them.
++  [#61]'s open half, the gate under the language server it names.
+
+[#61]: https://github.com/formalverification/agda-native-ide/issues/61
+[#108]: https://github.com/formalverification/agda-native-ide/issues/108
+
 <!-- END GENERATED: milestone-1 -->
 
 ## Milestone 2 — Plugins
